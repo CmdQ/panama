@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panama Slow Travel Guide · Jan 18 – Feb 4</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --surface: #ffffff;
+      --surface-alt: #f1ede4;
+      --text: #1f2421;
+      --muted: #5c6660;
+      --forest: #1b4332;
+      --forest-light: #2d6a4f;
+      --ocean: #1e5f74;
+      --sand: #e9dfd0;
+      --accent: #c86d51;
+      --accent-soft: #f6e6df;
+      --skip: #9e2a2b;
+      --skip-soft: #faeaea;
+      --border: #e2dcd0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(27, 67, 50, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--ocean); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header / Hero */
+    header {
+      background: linear-gradient(135deg, #133125 0%, #1b4332 55%, #1e5f74 100%);
+      color: #f8f6f1;
+      padding: 3.5rem 1.5rem 2.75rem;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #b7e4c7;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      max-width: 68ch;
+      font-size: 1.08rem;
+      color: #e4efe8;
+      margin-bottom: 1.75rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.13);
+      color: #f4faf6;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Sticky Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(248, 246, 241, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      gap: 0.25rem;
+      overflow-x: auto;
+      padding: 0.65rem 0;
+    }
+
+    .nav-inner a {
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .nav-inner a:hover {
+      background: var(--sand);
+      text-decoration: none;
+    }
+
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      color: var(--forest);
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 72ch;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Map */
+    .map-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    button:hover { border-color: var(--forest-light); }
+
+    button.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    button.active-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    #map {
+      height: 430px;
+      width: 100%;
+      background: #dce8eb;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+
+    /* Filter Bar */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Cards Grid */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(27, 67, 50, 0.11);
+    }
+
+    .card.highlighted {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200, 109, 81, 0.25);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 205px;
+      background: linear-gradient(135deg, #2d6a4f, #1e5f74);
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-img-wrap img { transform: scale(1.03); }
+
+    .card-badges {
+      position: absolute;
+      top: 0.7rem;
+      left: 0.7rem;
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(19, 49, 37, 0.85);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+
+    .badge.base { background: rgba(200, 109, 81, 0.92); }
+
+    .fav-btn {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .fav-btn.saved { color: #d97706; background: #fff; }
+
+    .card-body {
+      padding: 1.15rem 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.7rem;
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      color: var(--forest);
+      line-height: 1.25;
+    }
+
+    .region-tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .meta-list {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.35rem;
+      padding: 0.7rem 0.85rem;
+      background: var(--surface-alt);
+      border-radius: 10px;
+    }
+
+    .meta-list strong { color: var(--text); }
+
+    .card-links {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .card-links a {
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: #edf5f1;
+      color: var(--forest);
+    }
+
+    .card-links a:hover {
+      background: #d8ece2;
+      text-decoration: none;
+    }
+
+    /* 1-Week Base Showdown */
+    .showdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .base-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .base-card.featured {
+      border: 2px solid var(--accent);
+      background: linear-gradient(180deg, #fffaf8 0%, #ffffff 35%);
+    }
+
+    .base-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .base-header h3 { font-size: 1.2rem; color: var(--forest); }
+
+    .tag-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #8f3f27;
+      white-space: nowrap;
+    }
+
+    .bars { display: grid; gap: 0.5rem; }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 34px;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.83rem;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--forest-light);
+    }
+
+    .bar-fill.accent { background: var(--accent); }
+
+    .verdict-box {
+      background: #edf5f1;
+      border-left: 4px solid var(--forest);
+      padding: 1.15rem 1.3rem;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.95rem;
+    }
+
+    /* Plans / Itinerary Switcher */
+    .plan-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .plan-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .plan-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 0.6rem 0 1.25rem;
+    }
+
+    .plan-chip {
+      font-size: 0.82rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0.9rem;
+      position: relative;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .plan-map-card {
+      position: sticky;
+      top: 4.5rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    #plan-map {
+      height: 390px;
+      width: 100%;
+      background: #dce8eb;
+    }
+
+    .plan-map-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .route-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .leg-swatch {
+      display: inline-block;
+      width: 18px;
+      height: 0;
+      margin-right: 0.3rem;
+      vertical-align: middle;
+    }
+
+    .gmaps-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: var(--forest);
+      color: #fff !important;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .gmaps-btn:hover {
+      background: var(--forest-light);
+      text-decoration: none;
+    }
+
+    .stop-pin {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #1b4332;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      border: 2.5px solid #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .stop-pin.base-pin {
+      background: #c86d51;
+      width: 30px;
+      height: 30px;
+      font-size: 13px;
+    }
+
+    .stop-pin.hub-pin {
+      background: #1e5f74;
+      width: 22px;
+      height: 22px;
+      font-size: 11px;
+    }
+
+    .stop {
+      display: grid;
+      grid-template-columns: 135px 1fr;
+      gap: 0.85rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .stop:hover {
+      border-color: var(--forest-light);
+    }
+
+    .stop.week-base {
+      background: #fdf6f3;
+      border-color: #e9b9a8;
+    }
+
+    .stop-num {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-right: 0.4rem;
+      vertical-align: text-bottom;
+    }
+
+    .stop.week-base .stop-num {
+      background: var(--accent);
+    }
+
+    .stop-dates {
+      font-weight: 700;
+      color: var(--forest);
+      font-size: 0.9rem;
+    }
+
+    .stop-nights {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 0.15rem;
+    }
+
+    .stop h4 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .stop p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .transit-note {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ocean);
+      background: #e6f2f5;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* Two-column utilities */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .info-box h3 {
+      font-size: 1.12rem;
+      color: var(--forest);
+      margin-bottom: 0.6rem;
+    }
+
+    .info-box ul {
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.93rem;
+    }
+
+    .skip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .skip-card {
+      background: var(--skip-soft);
+      border: 1px solid #f0cfcf;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+    }
+
+    .skip-card h4 {
+      color: var(--skip);
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .skip-card p {
+      font-size: 0.87rem;
+      color: #5a2a2a;
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .plan-grid { grid-template-columns: 1fr; }
+      .plan-map-card { position: static; order: -1; }
+      #plan-map { height: 320px; }
+    }
+
+    @media (max-width: 640px) {
+      .stop { grid-template-columns: 1fr; gap: 0.4rem; }
+      #map { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="eyebrow">Jan 18 – Feb 4 · 17 Nights · Peak Pacific Dry Season</div>
+    <h1>Panama, Slowly.</h1>
+    <p class="hero-sub">
+      A crowd-free, linger-first guide built around quiet rainforest, wild Pacific coastlines, wildlife, and active days—with zero Instagram queues, no city slog, and all overland hops kept under ~4 hours.
+    </p>
+    <div class="pill-row">
+      <span class="pill">🌿 Nature &amp; Wildlife</span>
+      <span class="pill">🤫 Solitude &amp; Serenity</span>
+      <span class="pill">🏄‍♂️ Sportif Fun (Surf · Hike · Kayak · Snorkel)</span>
+      <span class="pill">📖 1-Week Decompression Base</span>
+      <span class="pill">⏱ Max ~4h Hops</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#map-section">Interactive Map</a>
+    <a href="#areas">Areas to Explore</a>
+    <a href="#week-stay">1-Week Base &amp; Santa Catalina</a>
+    <a href="#itineraries">17-Day Plans</a>
+    <a href="#logistics">Car vs. No Car</a>
+    <a href="#skip">Where to Skip</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- MAP SECTION -->
+  <section id="map-section">
+    <h2>Interactive Map</h2>
+    <p class="section-lead">
+      Click any pin to inspect the area and jump to its card. Toggle a plan route to visualize driving/transit legs across the country.
+    </p>
+    <div class="map-shell">
+      <div class="map-toolbar">
+        <div class="btn-group" id="route-buttons">
+          <button class="active" data-route="none">All Pins</button>
+          <button data-route="planA">Plan A (Cambutal)</button>
+          <button data-route="planAPlus">Plan A+ (Santa Catalina 1 wk)</button>
+          <button data-route="planB">Plan B (Boca Brava)</button>
+          <button data-route="planBPlus">Plan B+ (Santa Catalina 1 wk)</button>
+        </div>
+        <button id="toggle-skip">Show Skip Zones</button>
+      </div>
+      <div id="map"></div>
+      <div class="map-legend">
+        <span><span class="dot" style="background:#c86d51"></span>1-Week Base Candidate</span>
+        <span><span class="dot" style="background:#1b4332"></span>Recommended Stop</span>
+        <span><span class="dot" style="background:#1e5f74"></span>Airport / Transit Hub</span>
+        <span><span class="dot" style="background:#9e2a2b"></span>Skip Zone (when toggled)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS SECTION -->
+  <section id="areas">
+    <h2>Areas Worth Lingering In</h2>
+    <p class="section-lead">
+      Every spot below is safe, low-hustle, and shines in late January (sunny Pacific coast, dry mountain trails). Star your favorites to shortlist them—saved automatically in your browser.
+    </p>
+
+    <div class="filters">
+      <div class="btn-group" id="vibe-filters">
+        <button class="active" data-filter="all">All Areas</button>
+        <button data-filter="base">1-Week Base Candidates</button>
+        <button data-filter="nocar">Easy Without a Car</button>
+        <button data-filter="surf">Surf &amp; Ocean</button>
+        <button data-filter="forest">Forest &amp; Mountains</button>
+        <button data-filter="saved">★ Shortlist (<span id="saved-count">0</span>)</button>
+      </div>
+    </div>
+
+    <div class="cards" id="cards-grid"></div>
+  </section>
+
+  <!-- 1-WEEK BASE SHOWDOWN + SANTA CATALINA -->
+  <section id="week-stay">
+    <h2>The 1-Week Base Showdown (Including Santa Catalina)</h2>
+    <p class="section-lead">
+      Your wife's suggestion of <strong>Santa Catalina</strong> is a strong contender—especially if surfing and marine wildlife are high on your list. Here is how it stacks up honestly against <strong>Cambutal</strong> and <strong>Isla Boca Brava</strong> for a full week of calming down, tanning, and reading.
+    </p>
+
+    <div class="showdown-grid">
+      <div class="base-card featured">
+        <div class="base-header">
+          <div>
+            <h3>Santa Catalina (Playa Estero)</h3>
+            <div style="font-size:0.84rem;color:var(--muted)">Wife's Pick · Surf + Coiba Marine Reserve</div>
+          </div>
+          <span class="tag-pill">Best Overall Balance</span>
+        </div>
+        <p style="font-size:0.9rem">
+          World-class reef point break (La Punta) plus gentle sandy beach break at <strong>Playa Estero</strong> for cruising/learning, paired with boat access to <strong>Coiba National Park</strong> (sharks, turtles, rays).
+        </p>
+        <div class="bars">
+          <div class="bar-row"><span>Low-Key Vibe</span><div class="bar-track"><div class="bar-fill accent" style="width:78%"></div></div><span>7.8</span></div>
+          <div class="bar-row"><span>Surfing</span><div class="bar-track"><div class="bar-fill accent" style="width:95%"></div></div><span>9.5</span></div>
+          <div class="bar-row"><span>Tan &amp; Read</span><div class="bar-track"><div class="bar-fill accent" style="width:85%"></div></div><span>8.5</span></div>
+          <div class="bar-row"><span>Wildlife</span><div class="bar-track"><div class="bar-fill accent" style="width:95%"></div></div><span>9.5</span></div>
+          <div class="bar-row"><span>No-Car Friendly</span><div class="bar-track"><div class="bar-fill accent" style="width:85%"></div></div><span>8.5</span></div>
+        </div>
+        <div style="font-size:0.85rem;color:var(--muted)">
+          <strong>Good to know:</strong> You’ll see fellow surfers, divers, and friendly locals—generally a warm, zero-hustle crowd rather than a party scene. Stay near <strong>Playa Estero</strong> or a quiet hillside bungalow so you can choose when to wander in for a good dinner.
+        </div>
+      </div>
+
+      <div class="base-card">
+        <div class="base-header">
+          <div>
+            <h3>Cambutal (Azuero Peninsula)</h3>
+            <div style="font-size:0.84rem;color:var(--muted)">Dead-End Valley · Surf + Jungle</div>
+          </div>
+          <span class="tag-pill" style="background:#e6f2ec;color:#1b4332">Max Solitude</span>
+        </div>
+        <p style="font-size:0.9rem">
+          Where the road literally ends at Cerro Hoya National Park. Empty dark-sand beaches, howler monkeys and scarlet macaws in the trees, and uncrowded surf breaks (411, Corto Circuito, Dinosaurios).
+        </p>
+        <div class="bars">
+          <div class="bar-row"><span>Solitude</span><div class="bar-track"><div class="bar-fill" style="width:98%"></div></div><span>9.8</span></div>
+          <div class="bar-row"><span>Surfing</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span>8.2</span></div>
+          <div class="bar-row"><span>Tan &amp; Read</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span>9.2</span></div>
+          <div class="bar-row"><span>Wildlife</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span>8.8</span></div>
+          <div class="bar-row"><span>No-Car Friendly</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><span>2.0</span></div>
+        </div>
+        <div style="font-size:0.85rem;color:var(--muted)">
+          <strong>Watch-out:</strong> Needs a rental car (SUV recommended) and has very few restaurants/shops. Pure decompression, less snorkeling than Coiba.
+        </div>
+      </div>
+
+      <div class="base-card">
+        <div class="base-header">
+          <div>
+            <h3>Isla Boca Brava / Boca Chica</h3>
+            <div style="font-size:0.84rem;color:var(--muted)">Quiet Island · Kayaking &amp; Islets</div>
+          </div>
+          <span class="tag-pill" style="background:#e6f2f5;color:#1e5f74">Island Serenity</span>
+        </div>
+        <p style="font-size:0.9rem">
+          No roads, no nightlife, monkeys howling at sunrise, and uninhabited white-sand islands a kayak or short boat ride away in the Gulf of Chiriquí Marine Park.
+        </p>
+        <div class="bars">
+          <div class="bar-row"><span>Solitude</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span>9.2</span></div>
+          <div class="bar-row"><span>Surfing</span><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div><span>1.5</span></div>
+          <div class="bar-row"><span>Tan &amp; Read</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div><span>9.5</span></div>
+          <div class="bar-row"><span>Wildlife</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span>8.8</span></div>
+          <div class="bar-row"><span>No-Car Friendly</span><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><span>7.0</span></div>
+        </div>
+        <div style="font-size:0.85rem;color:var(--muted)">
+          <strong>Watch-out:</strong> No surfing here—it's calm bay water for kayaking, swimming, and island-hopping.
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict-box">
+      <strong>Verdict on Santa Catalina for 1 week:</strong> With the nuance that friendly, low-key company is welcome (just no hustle or party noise), <strong>Santa Catalina might actually be your sweet spot.</strong> It gives you great surfing (gentle beach break at Playa Estero + iconic point break at La Punta), easy access to Coiba’s reefs, a few genuinely nice small restaurants where you aren’t treated like a walking wallet, and the option to skip renting a car. Staying on the <strong>Playa Estero</strong> end gives you quiet sand and forest right outside your door while keeping town an easy walk away. Choose <strong>Cambutal</strong> instead only if you want near-total seclusion and are happy renting an SUV; choose <strong>Isla Boca Brava</strong> if you'd rather swap surfing for calm island kayaking.
+    </div>
+  </section>
+
+  <!-- ITINERARIES SECTION -->
+  <section id="itineraries">
+    <h2>17-Day Slow Itineraries (Jan 18 – Feb 4)</h2>
+    <p class="section-lead">
+      Four complete options—two original and two tailored around making <strong>Santa Catalina</strong> your 1-week base. Every overland hop stays under ~4 hours, and all skip Panama City.
+    </p>
+
+    <div class="plan-tabs" id="plan-tabs">
+      <button class="active-accent" data-plan="planAPlus">Plan A+: Mountains + Santa Catalina (1 wk)</button>
+      <button data-plan="planBPlus">Plan B+: Highlands + Boca Brava + Santa Catalina (1 wk)</button>
+      <button data-plan="planA">Plan A: Mountains + Cambutal (1 wk)</button>
+      <button data-plan="planB">Plan B: Highlands + Boca Brava (1 wk) + Coiba</button>
+    </div>
+
+    <div class="plan-panel" id="plan-panel"></div>
+  </section>
+
+  <!-- LOGISTICS SECTION -->
+  <section id="logistics">
+    <h2>Car vs. No Car &amp; Practical Notes</h2>
+    <p class="section-lead">
+      Driving outside Panama City is straightforward on the paved Pan-American Highway, and your choice of 1-week base largely decides whether a car is worth it.
+    </p>
+    <div class="two-col">
+      <div class="info-box">
+        <h3>🚗 Renting a Car (Best for Plan A / Cambutal)</h3>
+        <ul>
+          <li><strong>Unlocks real emptiness:</strong> Lets you reach trailheads in Santa Fe, dead-end Cambutal, and remote eco-lodges without relying on schedules.</li>
+          <li><strong>What to rent:</strong> A compact SUV with decent ground clearance (not strictly 4x4 in dry season, just clearance for rural gravel roads).</li>
+          <li><strong>Tip:</strong> Pick up directly at Tocumen Airport (PTY) and bypass Panama City via the Corredor Sur/Norte or head straight west.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>🚌 / ✈️ No Car (Works great for Plan A+ &amp; B+)</h3>
+        <ul>
+          <li><strong>Santa Catalina is car-free friendly:</strong> Once you arrive (via Santiago bus or private transfer), you walk everywhere or take boats to Coiba.</li>
+          <li><strong>Western loop hack:</strong> Fly 1h from Panama City (<a href="https://www.flyairpanama.com/" target="_blank" rel="noopener">Air Panama</a> from Albrook or <a href="https://www.copaair.com/" target="_blank" rel="noopener">Copa</a> from PTY) to David (DAV) to cut the long cross-country drive entirely.</li>
+          <li><strong>Note on Jan–Feb:</strong> Dry season is high season—book your 1-week base early so you get the quietest beachfront/forest spots rather than leftovers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKIP SECTION -->
+  <section id="skip">
+    <h2>Where to Skip (Given What You Despise)</h2>
+    <p class="section-lead">
+      Saving you from the loud, transactional, or rainy traps in January.
+    </p>
+    <div class="skip-grid">
+      <div class="skip-card">
+        <h4>Bocas del Toro (Isla Colón)</h4>
+        <p>Party-oriented, noisy, tourist-extraction vibe, and the Caribbean side is often rainy and windy in January.</p>
+      </div>
+      <div class="skip-card">
+        <h4>San Blas Day Trips</h4>
+        <p>Classic Instagram-queue tourism with rushed 4x4/boat logistics and very little room to linger quietly.</p>
+      </div>
+      <div class="skip-card">
+        <h4>Boquete Town</h4>
+        <p>Busy expat and tour-bus hub. Go to Cerro Punta / Guadalupe on the quiet western flank of the same volcano instead.</p>
+      </div>
+      <div class="skip-card">
+        <h4>Playa Venao (Center)</h4>
+        <p>Turned into a loud beach-club and digital-nomad strip. Keep driving west to Cambutal for the real wild Azuero coast.</p>
+      </div>
+      <div class="skip-card">
+        <h4>Panama City &amp; Colón</h4>
+        <p>Skip both beyond airport transit. Colón also has genuine violent-crime concerns—zero reason to go.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    Photos via <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> · Map tiles via OpenStreetMap &amp; Esri · Built for slow travel in Panama (Jan 18 – Feb 4).
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+  const PLACES = [
+    {
+      id: 'santa-catalina',
+      name: 'Santa Catalina & Coiba',
+      region: 'Veraguas Coast',
+      coords: [7.6305, -81.2580],
+      isBase: true,
+      noCar: true,
+      categories: ['base', 'nocar', 'surf'],
+      img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Playa_Sta_Catalina_02.JPG?width=900',
+      imgAlt: 'Playa Santa Catalina coastline in Veraguas, Panama',
+      summary: 'Laid-back surf village and launchpad to UNESCO-listed Coiba National Park. Stay on the quiet Playa Estero end for long empty walks, beginner-to-intermediate waves, and world-class marine wildlife.',
+      wildlife: 'Reef sharks, sea turtles, manta rays, humpbacks (seasonal), scarlet macaws on Coiba',
+      sportif: 'Surfing (Playa Estero & La Punta), Coiba snorkeling/diving, paddleboarding, kayaking to Isla Santa Catalina',
+      car: 'Not needed once there (walkable + boat trips)',
+      links: [
+        { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Playa+Estero+Santa+Catalina+Panama' },
+        { label: 'Coiba UNESCO', url: 'https://whc.unesco.org/en/list/1138/' },
+        { label: 'Wikivoyage', url: 'https://en.wikivoyage.org/wiki/Santa_Catalina_(Panama)' }
+      ]
+    },
+    {
+      id: 'cambutal',
+      name: 'Cambutal & Cerro Hoya',
+      region: 'Azuero Peninsula',
+      coords: [7.2450, -80.4660],
+      isBase: true,
+      noCar: false,
+      categories: ['base', 'surf', 'forest'],
+      img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cambutal_Los_Santos_Panama_01.jpg?width=900',
+      imgAlt: 'Empty dark-sand Pacific beach in Cambutal, Los Santos, Panama',
+      summary: 'A dead-end coastal valley where Cerro Hoya’s untouched rainforest drops straight into the Pacific. Almost no tourists, zero touts, guaranteed dry-season sun, and uncrowded surf breaks.',
+      wildlife: 'Howler monkeys, scarlet macaws, sea turtles, coatis, tropical dry & rain forest birds',
+      sportif: 'Uncrowded surfing (411, Dinosaurios), kayaking, Cerro Hoya National Park jungle hikes',
+      car: 'Yes — compact SUV strongly recommended',
+      links: [
+        { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Cambutal+Los+Santos+Panama' },
+        { label: 'Cerro Hoya NP', url: 'https://en.wikipedia.org/wiki/Cerro_Hoya_National_Park' }
+      ]
+    },
+    {
+      id: 'boca-brava',
+      name: 'Isla Boca Brava / Boca Chica',
+      region: 'Gulf of Chiriquí',
+      coords: [8.2115, -82.2230],
+      isBase: true,
+      noCar: true,
+      categories: ['base', 'nocar', 'surf'],
+      img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Playa_Piedritas_Boca_Brava.jpg?width=900',
+      imgAlt: 'Playa Piedritas on Isla Boca Brava, Chiriquí, Panama',
+      summary: 'A 5-minute water taxi from sleepy Boca Chica. No roads, no nightlife—just forest trails full of howler monkeys, hammocks, and kayak trips to uninhabited white-sand islands.',
+      wildlife: 'Howler monkeys right above your cabin, dolphins, sea turtles, frigates, ospreys',
+      sportif: 'Sea kayaking, island-hopping (Isla Bolaños, Isla Gámez), swimming, snorkeling',
+      car: 'Helpful to reach Boca Chica, or 1h transfer from David',
+      links: [
+        { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Isla+Boca+Brava+Panama' },
+        { label: 'Gulf of Chiriquí Park', url: 'https://en.wikipedia.org/wiki/Gulf_of_Chiriqu%C3%AD_National_Marine_Park' }
+      ]
+    },
+    {
+      id: 'santa-fe',
+      name: 'Santa Fe (Veraguas)',
+      region: 'Central Highlands',
+      coords: [8.5105, -81.0780],
+      isBase: false,
+      noCar: true,
+      categories: ['nocar', 'forest'],
+      img: 'https://commons.wikimedia.org/wiki/Special:FilePath/DirkvdM_panama_panorama-santa_fe-1.jpg?width=900',
+      imgAlt: 'Green mountain ridges around Santa Fe, Veraguas, Panama',
+      summary: 'A genuinely sleepy, authentic mountain village tucked against Santa Fe National Park. Cool air, zero hustlers, and serene cloud-forest ridges and waterfalls that almost nobody walks.',
+      wildlife: 'Toucans, hummingbirds, sloths, orchids, frogs along forested river valleys',
+      sportif: 'Ridge hikes (Cerro Tute), waterfall treks (Alto de Piedra, Bermejo), river tubing',
+      car: 'Helpful for trailheads, though local buses/4x4 taxis work too',
+      links: [
+        { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Santa+Fe+Veraguas+Panama' },
+        { label: 'Santa Fe NP', url: 'https://en.wikipedia.org/wiki/Santa_Fe_National_Park' }
+      ]
+    },
+    {
+      id: 'cerro-punta',
+      name: 'Cerro Punta & Guadalupe',
+      region: 'Tierras Altas, Chiriquí',
+      coords: [8.8530, -82.5730],
+      isBase: false,
+      noCar: true,
+      categories: ['nocar', 'forest'],
+      img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beginning_of_the_Sendero_de_los_Quetzales,_Cerro_Punta,_Panama.jpg?width=900',
+      imgAlt: 'Trailhead into cloud forest at Cerro Punta, Panama',
+      summary: 'The quiet, cool agricultural flank of Volcán Barú—all the dramatic cloud forest and birdlife of Boquete with none of the expat/tour-bus scene. Gateway to La Amistad International Park.',
+      wildlife: 'Resplendent quetzals, bellbirds, highland hummingbirds, tapirs deep in La Amistad',
+      sportif: 'Serious mountain hiking (La Amistad NP, Sendero Los Quetzales, Volcán Barú west side)',
+      car: 'Helpful, or 1.5h bus/transfer from David airport',
+      links: [
+        { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Guadalupe+Cerro+Punta+Panama' },
+        { label: 'La Amistad UNESCO', url: 'https://whc.unesco.org/en/list/205/' }
+      ]
+    },
+    {
+      id: 'gamboa',
+      name: 'Gamboa & Altos de Campana',
+      region: 'Canal Rainforest / West',
+      coords: [9.1150, -79.6980],
+      isBase: false,
+      noCar: true,
+      categories: ['nocar', 'forest'],
+      img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake_in_Gamboa,_Panama_01.jpg?width=900',
+      imgAlt: 'Lush green lake and rainforest in Gamboa, Panama',
+      summary: 'The ideal jet-lag landing pad ~1h from PTY airport without setting foot in Panama City. Wake up to rainforest wildlife on the edge of Soberanía National Park or misty ridges at Altos de Campana.',
+      wildlife: 'Three-toed sloths, capuchins, anteaters, toucans, caimans, 400+ bird species on Pipeline Rd',
+      sportif: 'Gatún Lake kayaking, Pipeline Road walking/birding, Altos de Campana ridge trails',
+      car: 'Not needed for Gamboa (taxi from PTY); helpful for Altos de Campana',
+      links: [
+        { label: 'Google Maps (Gamboa)', url: 'https://www.google.com/maps/search/?api=1&query=Gamboa+Panama' },
+        { label: 'Soberanía NP', url: 'https://en.wikipedia.org/wiki/Soberan%C3%ADa_National_Park' },
+        { label: 'Altos de Campana', url: 'https://en.wikipedia.org/wiki/Altos_de_Campana_National_Park' }
+      ]
+    },
+    {
+      id: 'coiba',
+      name: 'Coiba National Park',
+      region: 'Pacific Marine Reserve',
+      coords: [7.4750, -81.7560],
+      isBase: false,
+      noCar: true,
+      categories: ['nocar', 'surf'],
+      img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Isla_de_Coiba_-_Granite_de_Oro_-_Pacific_Ocean_Islands_off_Panama_-_panoramio_(16).jpg?width=900',
+      imgAlt: 'Granito de Oro island in Coiba National Park, Panama',
+      summary: 'Former island prison turned UNESCO marine reserve—80% untouched primary forest and arguably the richest snorkeling & diving in Central America. Visited as 1–2 day boat trips from Santa Catalina.',
+      wildlife: 'Whitetip reef sharks, hawksbill & green turtles, eagle rays, whale sharks, endemic howlers & macaws',
+      sportif: 'World-class snorkeling, scuba diving, island trail walks (Granito de Oro, Ranchería)',
+      car: 'Boat only (1–1.5h from Santa Catalina)',
+      links: [
+        { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Coiba+National+Park+Panama' },
+        { label: 'UNESCO Profile', url: 'https://whc.unesco.org/en/list/1138/' }
+      ]
+    }
+  ];
+
+  const SKIP_ZONES = [
+    { name: 'Bocas del Toro', coords: [9.3403, -82.2420], reason: 'Loud party hub, touristy, often rainy in January.' },
+    { name: 'San Blas (Guna Yala)', coords: [9.5700, -78.8200], reason: 'Instagram-queue day trips, transactional logistics.' },
+    { name: 'Boquete Town', coords: [8.7802, -82.4414], reason: 'Busy expat/tour-bus town — use Cerro Punta instead.' },
+    { name: 'Playa Venao (Center)', coords: [7.4320, -80.1930], reason: 'Loud beach-club & digital-nomad strip — go to Cambutal.' },
+    { name: 'Colón', coords: [9.3545, -79.9001], reason: 'Genuine crime issues, no reason to visit.' }
+  ];
+
+  const HUBS = [
+    { name: 'Tocumen Int’l Airport (PTY)', coords: [9.0714, -79.3835] },
+    { name: 'David Airport (DAV)', coords: [8.3910, -82.4350] }
+  ];
+
+  const PLANS = {
+    planAPlus: {
+      title: 'Plan A+: Central Forest + Santa Catalina (1-Week Base)',
+      subtitle: 'Best all-rounder if your wife wants Santa Catalina + surfing without internal flights. Works with OR without a rental car.',
+      chips: ['🚗 Car Optional', '✈️ No Domestic Flights', '🏄‍♂️ 7 Nights Surfing + Coiba', '⏱ Longest hop: ~3.5–4h'],
+      gmapsUrl: 'https://www.google.com/maps/dir/Tocumen+International+Airport,+Panama/Gamboa,+Panama/Santa+Fe,+Veraguas,+Panama/Playa+Estero,+Santa+Catalina,+Panama/Altos+de+Campana,+Panama/Tocumen+International+Airport,+Panama',
+      legs: [
+        { type: 'road', coords: [[9.0714, -79.3835], [9.1150, -79.6980]], label: 'PTY → Gamboa (~1h)' },
+        { type: 'road', coords: [[9.1150, -79.6980], [8.5105, -81.0780]], label: 'Gamboa → Santa Fe (~3.5h)' },
+        { type: 'road', coords: [[8.5105, -81.0780], [7.6305, -81.2580]], label: 'Santa Fe → Santa Catalina (~2.5–3h)' },
+        { type: 'boat', coords: [[7.6305, -81.2580], [7.4750, -81.7560]], label: 'Boat day trip: Santa Catalina ↔ Coiba (~1.25h)' },
+        { type: 'road', coords: [[7.6305, -81.2580], [8.6850, -79.9200]], label: 'Santa Catalina → Altos de Campana (~3.5–4h)' },
+        { type: 'road', coords: [[8.6850, -79.9200], [9.0714, -79.3835]], label: 'Altos de Campana → PTY (~1.5h)' }
+      ],
+      stops: [
+        {
+          dates: 'Jan 18 – Jan 21',
+          nights: '3 nights',
+          coords: [9.1150, -79.6980],
+          place: 'Gamboa (Soberanía Rainforest)',
+          desc: 'Head straight from PTY airport into the rainforest—skip Panama City. Decompress from travel, kayak Gatún Lake, walk Pipeline Road at dawn for sloths and toucans.',
+          transit: '1h from PTY airport'
+        },
+        {
+          dates: 'Jan 21 – Jan 26',
+          nights: '5 nights',
+          coords: [8.5105, -81.0780],
+          place: 'Santa Fe, Veraguas',
+          desc: 'Cool mountain serenity in an authentic village. Hike empty cloud-forest ridges, swim under hidden waterfalls, read in a hammock with mountain breezes.',
+          transit: '3.5h drive (or bus via Santiago)'
+        },
+        {
+          dates: 'Jan 26 – Feb 2',
+          nights: '7 nights · 1-Week Base',
+          isBase: true,
+          coords: [7.6305, -81.2580],
+          place: 'Santa Catalina (Playa Estero side) + Coiba',
+          desc: 'Your full week to settle in, tan, read, surf Playa Estero / La Punta, and take 1–2 boat days out to Coiba National Park for reefs, turtles, and sharks. Staying on the Playa Estero end keeps it calm and unhurried.',
+          transit: '2.5–3h from Santa Fe'
+        },
+        {
+          dates: 'Feb 2 – Feb 4',
+          nights: '2 nights',
+          coords: [8.6850, -79.9200],
+          place: 'Altos de Campana (or El Valle outer hills)',
+          desc: 'Breaks the return to PTY cleanly so you never face a 5.5h slog. Misty forest trails, birding, and an easy 1.5h hop to the airport on Feb 4.',
+          transit: '3.5–4h from Santa Catalina · 1.5h to PTY'
+        }
+      ]
+    },
+    planBPlus: {
+      title: 'Plan B+: Cloud Forest + Quiet Islands + Santa Catalina (1-Week Base)',
+      subtitle: 'Maximum ecological contrast (highland quetzals → empty islands → surfing & Coiba) by flying 1h west to David on arrival.',
+      chips: ['✈️ 1h Flight to David', '🚗 Car Optional', '🏝 Islands + 🏄‍♂️ Surf', '⏱ All overland hops ≤ 3.5h'],
+      gmapsUrl: 'https://www.google.com/maps/dir/David,+Chiriqui,+Panama/Cerro+Punta,+Panama/Boca+Chica,+Chiriqui,+Panama/Playa+Estero,+Santa+Catalina,+Panama/Santa+Fe,+Veraguas,+Panama/Tocumen+International+Airport,+Panama',
+      legs: [
+        { type: 'flight', coords: [[9.0714, -79.3835], [8.3910, -82.4350]], label: 'Flight: Panama City → David (1h)' },
+        { type: 'road', coords: [[8.3910, -82.4350], [8.8530, -82.5730]], label: 'David → Cerro Punta (~1.5h)' },
+        { type: 'road', coords: [[8.8530, -82.5730], [8.2115, -82.2230]], label: 'Cerro Punta → Boca Chica / Boca Brava (~2h)' },
+        { type: 'road', coords: [[8.2115, -82.2230], [7.6305, -81.2580]], label: 'Boca Chica → Santa Catalina (~3.5h)' },
+        { type: 'boat', coords: [[7.6305, -81.2580], [7.4750, -81.7560]], label: 'Boat day trip: Santa Catalina ↔ Coiba (~1.25h)' },
+        { type: 'road', coords: [[7.6305, -81.2580], [8.5105, -81.0780]], label: 'Santa Catalina → Santa Fe (~2.5–3h)' },
+        { type: 'road', coords: [[8.5105, -81.0780], [9.0714, -79.3835]], label: 'Santa Fe → PTY (~3.5–4h)' }
+      ],
+      stops: [
+        {
+          dates: 'Jan 18 – Jan 22',
+          nights: '4 nights',
+          coords: [8.8530, -82.5730],
+          place: 'Cerro Punta / Guadalupe (La Amistad)',
+          desc: 'Fly 1h from Panama City to David, then head up into cool cloud forest on the quiet side of Volcán Barú. Quetzal spotting, serious trails, zero Boquete crowds.',
+          transit: '1h flight + 1.5h drive from David'
+        },
+        {
+          dates: 'Jan 22 – Jan 25',
+          nights: '3 nights',
+          coords: [8.2115, -82.2230],
+          place: 'Isla Boca Brava (Gulf of Chiriquí)',
+          desc: 'Pure island hush—howler monkeys in the canopy, sea kayaking to uninhabited white-sand islets, sunset swims.',
+          transit: '2h drive + 5-min boat'
+        },
+        {
+          dates: 'Jan 25 – Feb 1',
+          nights: '7 nights · 1-Week Base',
+          isBase: true,
+          coords: [7.6305, -81.2580],
+          place: 'Santa Catalina (Playa Estero) + Coiba',
+          desc: 'A full week to unpack, surf daily, read on quiet stretches of Playa Estero, and dedicate 1–2 days to snorkeling or diving Coiba National Park.',
+          transit: '3.5h from Boca Chica'
+        },
+        {
+          dates: 'Feb 1 – Feb 4',
+          nights: '3 nights',
+          coords: [8.5105, -81.0780],
+          place: 'Santa Fe, Veraguas → PTY',
+          desc: 'Cool off in the Veraguas mountains before heading home. Breaks the drive back to Tocumen into two relaxed legs.',
+          transit: '2.5–3h from Santa Catalina · 3.5–4h to PTY'
+        }
+      ]
+    },
+    planA: {
+      title: 'Plan A: Central Mountains + Wild Cambutal (1-Week Base)',
+      subtitle: 'Maximum solitude and zero tourists. Best if you are happy renting a compact SUV and want empty beaches + surf + jungle.',
+      chips: ['🚗 Compact SUV Required', '🤫 Maximum Solitude', '🏄‍♂️ Empty Surf Breaks', '⏱ Hops ≤ 4h'],
+      gmapsUrl: 'https://www.google.com/maps/dir/Tocumen+International+Airport,+Panama/Gamboa,+Panama/Santa+Fe,+Veraguas,+Panama/Cambutal,+Los+Santos,+Panama/Altos+de+Campana,+Panama/Tocumen+International+Airport,+Panama',
+      legs: [
+        { type: 'road', coords: [[9.0714, -79.3835], [9.1150, -79.6980]], label: 'PTY → Gamboa (~1h)' },
+        { type: 'road', coords: [[9.1150, -79.6980], [8.5105, -81.0780]], label: 'Gamboa → Santa Fe (~3h)' },
+        { type: 'road', coords: [[8.5105, -81.0780], [7.2450, -80.4660]], label: 'Santa Fe → Cambutal (~3.5–4h)' },
+        { type: 'road', coords: [[7.2450, -80.4660], [8.6850, -79.9200]], label: 'Cambutal → Altos de Campana (~3.5–4h)' },
+        { type: 'road', coords: [[8.6850, -79.9200], [9.0714, -79.3835]], label: 'Altos de Campana → PTY (~1.5h)' }
+      ],
+      stops: [
+        {
+          dates: 'Jan 18 – Jan 21',
+          nights: '3 nights',
+          coords: [9.1150, -79.6980],
+          place: 'Gamboa or Altos de Campana',
+          desc: 'Shake off jet lag in quiet rainforest ~1h from PTY. Kayaking, sloths, and birding without entering Panama City.',
+          transit: '1–1.5h from PTY'
+        },
+        {
+          dates: 'Jan 21 – Jan 26',
+          nights: '5 nights',
+          coords: [8.5105, -81.0780],
+          place: 'Santa Fe, Veraguas',
+          desc: 'Unhurried mountain village surrounded by untouched cloud forest. Walk empty trails and cool river valleys.',
+          transit: '3h drive'
+        },
+        {
+          dates: 'Jan 26 – Feb 2',
+          nights: '7 nights · 1-Week Base',
+          isBase: true,
+          coords: [7.2450, -80.4660],
+          place: 'Cambutal (Azuero Peninsula)',
+          desc: 'Dead-end coastal paradise next to Cerro Hoya National Park. Read, tan, surf uncrowded breaks, kayak, and listen to howler monkeys and macaws from your porch.',
+          transit: '3.5–4h drive'
+        },
+        {
+          dates: 'Feb 2 – Feb 4',
+          nights: '2 nights',
+          coords: [8.6850, -79.9200],
+          place: 'Altos de Campana (or rural Pedasí)',
+          desc: 'Split the return drive so you arrive rested for your flight out of PTY on Feb 4.',
+          transit: '3.5–4h drive · 1.5h to PTY'
+        }
+      ]
+    },
+    planB: {
+      title: 'Plan B: Cloud Forest + Isla Boca Brava (1-Week Base) + Coiba',
+      subtitle: 'Best if you prioritize total island serenity for the full week, plus a shorter 4-night surf/Coiba taste at the end.',
+      chips: ['✈️ 1h Flight to David', '🚗 Car Optional', '🏝 7 Nights Island Calm', '⏱ All hops ≤ 3.5h'],
+      gmapsUrl: 'https://www.google.com/maps/dir/David,+Chiriqui,+Panama/Cerro+Punta,+Panama/Boca+Chica,+Chiriqui,+Panama/Playa+Estero,+Santa+Catalina,+Panama/Santa+Fe,+Veraguas,+Panama/Tocumen+International+Airport,+Panama',
+      legs: [
+        { type: 'flight', coords: [[9.0714, -79.3835], [8.3910, -82.4350]], label: 'Flight: Panama City → David (1h)' },
+        { type: 'road', coords: [[8.3910, -82.4350], [8.8530, -82.5730]], label: 'David → Cerro Punta (~1.5h)' },
+        { type: 'road', coords: [[8.8530, -82.5730], [8.2115, -82.2230]], label: 'Cerro Punta → Boca Chica / Boca Brava (~2h)' },
+        { type: 'road', coords: [[8.2115, -82.2230], [7.6305, -81.2580]], label: 'Boca Chica → Santa Catalina (~3.5h)' },
+        { type: 'boat', coords: [[7.6305, -81.2580], [7.4750, -81.7560]], label: 'Boat day trip: Santa Catalina ↔ Coiba (~1.25h)' },
+        { type: 'road', coords: [[7.6305, -81.2580], [8.5105, -81.0780]], label: 'Santa Catalina → Santa Fe (~2.5–3h)' },
+        { type: 'road', coords: [[8.5105, -81.0780], [9.0714, -79.3835]], label: 'Santa Fe → PTY (~3.5–4h)' }
+      ],
+      stops: [
+        {
+          dates: 'Jan 18 – Jan 22',
+          nights: '4 nights',
+          coords: [8.8530, -82.5730],
+          place: 'Cerro Punta / Guadalupe',
+          desc: 'Fly to David and head straight into La Amistad cloud forest. Cool air, quetzals, quiet mountain trails.',
+          transit: '1h flight + 1.5h drive'
+        },
+        {
+          dates: 'Jan 22 – Jan 29',
+          nights: '7 nights · 1-Week Base',
+          isBase: true,
+          coords: [8.2115, -82.2230],
+          place: 'Isla Boca Brava / Boca Chica',
+          desc: 'Your week of total stillness—no roads, hammocks, books, swimming, and kayaking out to uninhabited islands in the Gulf of Chiriquí.',
+          transit: '2h drive + 5-min boat'
+        },
+        {
+          dates: 'Jan 29 – Feb 2',
+          nights: '4 nights',
+          coords: [7.6305, -81.2580],
+          place: 'Santa Catalina (Playa Estero) + Coiba',
+          desc: 'Add surfing and 1–2 boat days to Coiba National Park for marine wildlife.',
+          transit: '3.5h drive/transfer'
+        },
+        {
+          dates: 'Feb 2 – Feb 4',
+          nights: '2 nights',
+          coords: [8.5105, -81.0780],
+          place: 'Santa Fe, Veraguas → PTY',
+          desc: 'Two calm mountain nights to split the return journey back to Tocumen Airport.',
+          transit: '2.5–3h from Santa Catalina · 3.5–4h to PTY'
+        }
+      ]
+    }
+  };
+
+  // --- Saved shortlist state ---
+  const STORAGE_KEY = 'panama-shortlist-v1';
+  let saved = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+
+  function toggleSave(id) {
+    if (saved.has(id)) saved.delete(id);
+    else saved.add(id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...saved]));
+    document.getElementById('saved-count').textContent = saved.size;
+    renderCards(currentFilter);
+  }
+
+  // --- Render Cards ---
+  let currentFilter = 'all';
+
+  function renderCards(filter = 'all') {
+    currentFilter = filter;
+    const grid = document.getElementById('cards-grid');
+    document.getElementById('saved-count').textContent = saved.size;
+
+    const filtered = PLACES.filter(p => {
+      if (filter === 'all') return true;
+      if (filter === 'saved') return saved.has(p.id);
+      return p.categories.includes(filter);
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="info-box" style="grid-column:1/-1;text-align:center;color:var(--muted)">No areas in your shortlist yet. Click the ★ on any card to save it.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => `
+      <article class="card" id="card-${p.id}">
+        <div class="card-img-wrap">
+          <img src="${p.img}" alt="${p.imgAlt}" loading="lazy" onerror="this.style.display='none'" />
+          <div class="card-badges">
+            ${p.isBase ? '<span class="badge base">1-Week Base</span>' : ''}
+            ${p.noCar ? '<span class="badge">No-Car Friendly</span>' : '<span class="badge">Car Needed</span>'}
+          </div>
+          <button class="fav-btn ${saved.has(p.id) ? 'saved' : ''}" onclick="toggleSave('${p.id}')" title="Save to shortlist" aria-label="Save ${p.name}">
+            ${saved.has(p.id) ? '★' : '☆'}
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>${p.name}</h3>
+            <span class="region-tag">${p.region}</span>
+          </div>
+          <p class="card-desc">${p.summary}</p>
+          <div class="meta-list">
+            <div><strong>Wildlife:</strong> ${p.wildlife}</div>
+            <div><strong>Sportif:</strong> ${p.sportif}</div>
+            <div><strong>Car:</strong> ${p.car}</div>
+          </div>
+          <div class="card-links">
+            ${p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join('')}
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  document.getElementById('vibe-filters').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-filter]');
+    if (!btn) return;
+    document.querySelectorAll('#vibe-filters button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCards(btn.dataset.filter);
+  });
+
+  function createBaseLayers() {
+    const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+      maxZoom: 18
+    });
+    const topo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri &mdash; OpenStreetMap contributors',
+      maxZoom: 18
+    });
+    return { osm, topo };
+  }
+  let planMap = null;
+  let planMapLayer = null;
+  let planStopMarkers = [];
+
+  function buildRouteLayer(plan, includeNumberedPins = true) {
+    const group = L.layerGroup();
+    const styles = {
+      road:   { color: '#c86d51', weight: 4, opacity: 0.9 },
+      flight: { color: '#1e5f74', weight: 3, opacity: 0.85, dashArray: '8, 7' },
+      boat:   { color: '#2d6a4f', weight: 3, opacity: 0.9, dashArray: '3, 6' }
+    };
+
+    plan.legs.forEach(leg => {
+      const line = L.polyline(leg.coords, styles[leg.type] || styles.road);
+      line.bindTooltip(leg.label, { sticky: true });
+      line.addTo(group);
+    });
+
+    if (includeNumberedPins) {
+      // PTY hub pin
+      const ptyIcon = L.divIcon({
+        className: '',
+        html: '<div class="stop-pin hub-pin" title="Tocumen Airport (PTY)">✈</div>',
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
+      });
+      L.marker([9.0714, -79.3835], { icon: ptyIcon })
+        .bindPopup('<strong>Start / End: Tocumen Airport (PTY)</strong>')
+        .addTo(group);
+
+      // Coiba marker if boat leg present
+      if (plan.legs.some(l => l.type === 'boat')) {
+        L.circleMarker([7.4750, -81.7560], {
+          radius: 6,
+          fillColor: '#2d6a4f',
+          color: '#fff',
+          weight: 2,
+          fillOpacity: 0.95
+        }).bindPopup('<strong>Coiba National Park</strong><br/>Boat day trip from Santa Catalina').addTo(group);
+      }
+
+      planStopMarkers = plan.stops.map((s, idx) => {
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="stop-pin ${s.isBase ? 'base-pin' : ''}">${idx + 1}</div>`,
+          iconSize: s.isBase ? [30, 30] : [26, 26],
+          iconAnchor: s.isBase ? [15, 15] : [13, 13]
+        });
+        const m = L.marker(s.coords, { icon })
+          .bindPopup(`<strong>Stop ${idx + 1}: ${s.place}</strong><br/>${s.dates} (${s.nights})<br/><em>${s.transit}</em>`)
+          .addTo(group);
+        return m;
+      });
+    }
+
+    return group;
+  }
+
+  function focusPlanStop(idx) {
+    if (!planMap || !planStopMarkers[idx]) return;
+    const m = planStopMarkers[idx];
+    planMap.panTo(m.getLatLng(), { animate: true });
+    m.openPopup();
+  }
+
+  function renderPlan(planKey) {
+    const plan = PLANS[planKey];
+    const panel = document.getElementById('plan-panel');
+    const hasFlight = plan.legs.some(l => l.type === 'flight');
+    const hasBoat = plan.legs.some(l => l.type === 'boat');
+
+    panel.innerHTML = `
+      <h3 style="font-size:1.3rem;color:var(--forest);margin-bottom:0.25rem">${plan.title}</h3>
+      <p style="color:var(--muted);font-size:0.95rem">${plan.subtitle}</p>
+      <div class="plan-meta">
+        ${plan.chips.map(c => `<span class="plan-chip">${c}</span>`).join('')}
+      </div>
+      <div class="plan-grid">
+        <div class="timeline">
+          ${plan.stops.map((s, idx) => `
+            <div class="stop ${s.isBase ? 'week-base' : ''}" onclick="focusPlanStop(${idx})" title="Click to highlight on route map">
+              <div>
+                <div class="stop-dates"><span class="stop-num">${idx + 1}</span>${s.dates}</div>
+                <div class="stop-nights">${s.nights}</div>
+              </div>
+              <div>
+                <h4>${s.place}</h4>
+                <p>${s.desc}</p>
+                <span class="transit-note">⏱ ${s.transit}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="plan-map-card">
+          <div id="plan-map"></div>
+          <div class="plan-map-footer">
+            <div class="route-legend">
+              <span><span class="leg-swatch" style="border-top:3px solid #c86d51"></span>Overland</span>
+              ${hasFlight ? '<span><span class="leg-swatch" style="border-top:3px dashed #1e5f74"></span>Flight</span>' : ''}
+              ${hasBoat ? '<span><span class="leg-swatch" style="border-top:3px dotted #2d6a4f"></span>Boat</span>' : ''}
+            </div>
+            <a class="gmaps-btn" href="${plan.gmapsUrl}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Initialize dedicated plan map
+    if (planMap) {
+      planMap.remove();
+      planMap = null;
+    }
+    if (typeof L !== 'undefined') {
+      planMap = L.map('plan-map', { scrollWheelZoom: false }).setView([8.3, -81.0], 7);
+      const { osm, topo } = createBaseLayers();
+      osm.addTo(planMap);
+      L.control.layers({ 'OpenStreetMap': osm, 'Topographic': topo }, null, { position: 'topright' }).addTo(planMap);
+
+      planMapLayer = buildRouteLayer(plan, true).addTo(planMap);
+      const allPts = plan.legs.flatMap(l => l.coords);
+      planMap.fitBounds(L.latLngBounds(allPts).pad(0.18));
+    }
+  }
+
+  document.getElementById('plan-tabs').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-plan]');
+    if (!btn) return;
+    document.querySelectorAll('#plan-tabs button').forEach(b => b.classList.remove('active-accent'));
+    btn.classList.add('active-accent');
+    renderPlan(btn.dataset.plan);
+    drawRoute(btn.dataset.plan);
+    // Sync map route buttons
+    document.querySelectorAll('#route-buttons button').forEach(b => {
+      b.classList.toggle('active', b.dataset.route === btn.dataset.plan);
+    });
+  });
+
+  // --- Leaflet Map ---
+  let map, routeLayer, skipLayer;
+  let showSkip = false;
+
+  function initMap() {
+    if (typeof L === 'undefined') {
+      document.getElementById('map').innerHTML = '<div style="padding:2rem;text-align:center;color:var(--muted)">Map requires an internet connection to load OpenStreetMap tiles.</div>';
+      return;
+    }
+
+    map = L.map('map', { scrollWheelZoom: false }).setView([8.35, -81.05], 7);
+    const { osm, topo } = createBaseLayers();
+    osm.addTo(map);
+    L.control.layers({ 'OpenStreetMap': osm, 'Topographic': topo }, null, { position: 'topright' }).addTo(map);
+
+    // Hubs
+    HUBS.forEach(h => {
+      L.circleMarker(h.coords, {
+        radius: 6,
+        fillColor: '#1e5f74',
+        color: '#fff',
+        weight: 2,
+        fillOpacity: 0.95
+      }).addTo(map).bindPopup(`<strong>${h.name}</strong><br/>Transit Hub`);
+    });
+
+    // Recommended places
+    PLACES.forEach(p => {
+      const marker = L.circleMarker(p.coords, {
+        radius: p.isBase ? 9 : 7,
+        fillColor: p.isBase ? '#c86d51' : '#1b4332',
+        color: '#fff',
+        weight: 2.5,
+        fillOpacity: 0.95
+      }).addTo(map);
+
+      marker.bindPopup(`
+        <strong>${p.name}</strong><br/>
+        <span style="color:#5c6660">${p.region}${p.isBase ? ' · 1-Week Base' : ''}</span><br/>
+        <a href="#card-${p.id}" onclick="focusCard('${p.id}')">Jump to details ↓</a>
+      `);
+    });
+
+    // Skip layer
+    skipLayer = L.layerGroup(
+      SKIP_ZONES.map(s =>
+        L.circleMarker(s.coords, {
+          radius: 7,
+          fillColor: '#9e2a2b',
+          color: '#fff',
+          weight: 2,
+          fillOpacity: 0.85
+        }).bindPopup(`<strong style="color:#9e2a2b">Skip: ${s.name}</strong><br/>${s.reason}`)
+      )
+    );
+  }
+
+  function focusCard(id) {
+    // Ensure filter shows the card
+    if (currentFilter !== 'all') {
+      document.querySelectorAll('#vibe-filters button').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      renderCards('all');
+    }
+    const el = document.getElementById('card-' + id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('highlighted');
+    setTimeout(() => el.classList.remove('highlighted'), 2200);
+  }
+
+  function drawRoute(planKey) {
+    if (!map) return;
+    if (routeLayer) {
+      map.removeLayer(routeLayer);
+      routeLayer = null;
+    }
+    if (planKey === 'none' || !PLANS[planKey]) return;
+    routeLayer = buildRouteLayer(PLANS[planKey], false).addTo(map);
+    const allPts = PLANS[planKey].legs.flatMap(l => l.coords);
+    map.fitBounds(L.latLngBounds(allPts).pad(0.2));
+  }
+
+  document.getElementById('route-buttons').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-route]');
+    if (!btn) return;
+    document.querySelectorAll('#route-buttons button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    drawRoute(btn.dataset.route);
+    if (btn.dataset.route !== 'none') {
+      renderPlan(btn.dataset.route);
+      document.querySelectorAll('#plan-tabs button').forEach(b => {
+        b.classList.toggle('active-accent', b.dataset.plan === btn.dataset.route);
+      });
+    }
+  });
+
+  document.getElementById('toggle-skip').addEventListener('click', function () {
+    if (!map) return;
+    showSkip = !showSkip;
+    this.classList.toggle('active', showSkip);
+    this.textContent = showSkip ? 'Hide Skip Zones' : 'Show Skip Zones';
+    if (showSkip) skipLayer.addTo(map);
+    else map.removeLayer(skipLayer);
+  });
+
+  // Init
+  renderCards('all');
+  renderPlan('planAPlus');
+  initMap();
+</script>
+</body>
+</html>
