@@ -1264,16 +1264,16 @@
   const PLANS = {
     planA: {
       title: 'Plan A: Rainforest + Cloud Forest + Santa Catalina (1 wk) + Crater Hills',
-      subtitle: 'No domestic flights, smooth loop with a rental car, and maximum green-forest contrast before and after your beach/surf week.',
-      chips: ['🚗 Rental Car (PTY → PTY)', '✈️ No Domestic Flights', '🏄‍♂️ 7 Nights Santa Catalina', '⏱ Max hop ~3.5h'],
+      subtitle: 'No domestic flights, smooth loop with a rental car, and maximum green-forest contrast before and after your beach/surf week. Note: Gamboa → Santa Fe is the one long leg (~5h 15m).',
+      chips: ['🚗 Rental Car (PTY → PTY)', '✈️ No Domestic Flights', '🏄‍♂️ 7 Nights Santa Catalina', '⏱ Longest leg: 5h 12m (299 km)'],
       gmapsUrl: 'https://www.google.com/maps/dir/Tocumen+International+Airport,+Panama/Gamboa,+Panama/Santa+Fe,+Veraguas,+Panama/Playa+Estero,+Santa+Catalina,+Panama/El+Valle+de+Anton,+Panama/Tocumen+International+Airport,+Panama',
       legs: [
-        { type: 'road', coords: [[9.0714, -79.3835], [9.1150, -79.6980]], label: 'PTY → Gamboa (~1h)' },
-        { type: 'road', coords: [[9.1150, -79.6980], [8.5105, -81.0780]], label: 'Gamboa → Santa Fe (~3.5h)' },
-        { type: 'road', coords: [[8.5105, -81.0780], [7.6305, -81.2580]], label: 'Santa Fe → Santa Catalina (~2.5–3h)' },
-        { type: 'boat', coords: [[7.6305, -81.2580], [7.4750, -81.7560]], label: 'Boat day trip: Santa Catalina ↔ Coiba (~1.25h)' },
-        { type: 'road', coords: [[7.6305, -81.2580], [8.6010, -80.1300]], label: 'Santa Catalina → El Valle de Antón (~3.5h)' },
-        { type: 'road', coords: [[8.6010, -80.1300], [9.0714, -79.3835]], label: 'El Valle → PTY Airport Hotel (~2h)' }
+        { type: 'road', coords: [[9.0714, -79.3835], [9.1150, -79.6980]], label: 'PTY → Gamboa (46 km · ~1h)' },
+        { type: 'road', coords: [[9.1150, -79.6980], [8.5105, -81.0780]], label: 'Gamboa → Santa Fe (299 km · ~5h 12m)' },
+        { type: 'road', coords: [[8.5105, -81.0780], [7.6305, -81.2580]], label: 'Santa Fe → Santa Catalina (167 km · ~3h 10m)' },
+        { type: 'boat', coords: [[7.6305, -81.2580], [7.4750, -81.7560]], label: 'Boat day trip: Santa Catalina ↔ Coiba (~1h 15m)' },
+        { type: 'road', coords: [[7.6305, -81.2580], [8.6010, -80.1300]], label: 'Santa Catalina → El Valle de Antón (261 km · ~4h 43m)' },
+        { type: 'road', coords: [[8.6010, -80.1300], [9.0714, -79.3835]], label: 'El Valle → PTY Airport Hotel (140 km · ~2h 41m)' }
       ],
       stops: [
         {
@@ -1282,7 +1282,7 @@
           coords: [9.1150, -79.6980],
           place: 'Gamboa (Soberanía Rainforest)',
           desc: 'Land at PTY at 08:05 AM, pick up your car, and head straight into the rainforest—skip Panama City. Recover from the red-eye, kayak Gatún Lake, walk Pipeline Road at dawn for sloths and toucans.',
-          transit: '1h from PTY airport'
+          transit: '46 km · ~1h from PTY'
         },
         {
           dates: 'Jan 21 – Jan 25',
@@ -1290,7 +1290,7 @@
           coords: [8.5105, -81.0780],
           place: 'Santa Fe, Veraguas',
           desc: 'Cool mountain serenity in an authentic village. Hike empty cloud-forest ridges, swim under hidden waterfalls, read in a hammock with mountain breezes.',
-          transit: '3.5h drive'
+          transit: '299 km · ~5h 12m drive (OSM)'
         },
         {
           dates: 'Jan 25 – Feb 1',
@@ -1299,7 +1299,7 @@
           coords: [7.6305, -81.2580],
           place: 'Santa Catalina (Playa Estero) + Coiba',
           desc: 'Your full week to settle in, tan, read, surf Playa Estero / La Punta, and take 1–2 boat days out to Coiba National Park for reefs, turtles, and sharks.',
-          transit: '2.5–3h from Santa Fe'
+          transit: '167 km · ~3h 10m from Santa Fe'
         },
         {
           dates: 'Feb 1 – Feb 3',
@@ -1307,31 +1307,31 @@
           coords: [8.6010, -80.1300],
           place: 'El Valle de Antón (Outer Crater Hills)',
           desc: 'Cool volcanic crater rim hikes (Cerro Gaital), waterfalls, and gardens—visited Mon–Wed so you miss the weekend city crowds entirely.',
-          transit: '3.5h from Santa Catalina'
+          transit: '261 km · ~4h 43m from Santa Catalina'
         },
         {
           dates: 'Feb 3 – Feb 4',
           nights: '1 night',
           coords: [9.0714, -79.3835],
           place: 'Near PTY Airport (Return Car)',
-          desc: 'Easy 2h afternoon drive from El Valle, drop off the rental car at PTY, and sleep 5–10 minutes from the terminal for your 09:00 AM WS 2267 flight.',
-          transit: '2h from El Valle · 10 min to PTY'
+          desc: 'Afternoon drive from El Valle, drop off the rental car at PTY, and sleep 5–10 minutes from the terminal for your 09:00 AM WS 2267 flight.',
+          transit: '140 km · ~2h 41m from El Valle'
         }
       ]
     },
     planB: {
       title: 'Plan B (New): Crater Hills + Santa Catalina (1 wk) + Pedasí & Isla Iguana + Gamboa',
-      subtitle: 'Replaces Cambutal with easier, charming Pedasí & white-sand Isla Iguana—plus mid-week El Valle and a rainforest finale near PTY.',
-      chips: ['🚗 Rental Car (PTY → PTY)', '✈️ No Domestic Flights', '🏝 Coiba + Isla Iguana', '⏱ Paved roads, ≤ 3.5–4h'],
+      subtitle: 'Pairs mid-week El Valle with Santa Catalina, Pedasí/Isla Iguana, and a Gamboa finale. Note: Pedasí → Gamboa is a longer ~5h 45m drive.',
+      chips: ['🚗 Rental Car (PTY → PTY)', '✈️ No Domestic Flights', '🏝 Coiba + Isla Iguana', '⏱ Longest leg: 5h 44m (330 km)'],
       gmapsUrl: 'https://www.google.com/maps/dir/Tocumen+International+Airport,+Panama/El+Valle+de+Anton,+Panama/Playa+Estero,+Santa+Catalina,+Panama/Pedasi,+Los+Santos,+Panama/Gamboa,+Panama/Tocumen+International+Airport,+Panama',
       legs: [
-        { type: 'road', coords: [[9.0714, -79.3835], [8.6010, -80.1300]], label: 'PTY → El Valle de Antón (~2h)' },
-        { type: 'road', coords: [[8.6010, -80.1300], [7.6305, -81.2580]], label: 'El Valle → Santa Catalina (~3.5h)' },
-        { type: 'boat', coords: [[7.6305, -81.2580], [7.4750, -81.7560]], label: 'Boat day trip: Santa Catalina ↔ Coiba (~1.25h)' },
-        { type: 'road', coords: [[7.6305, -81.2580], [7.5305, -80.0270]], label: 'Santa Catalina → Pedasí (~3.5h via Chitré)' },
+        { type: 'road', coords: [[9.0714, -79.3835], [8.6010, -80.1300]], label: 'PTY → El Valle de Antón (149 km · ~2h 43m)' },
+        { type: 'road', coords: [[8.6010, -80.1300], [7.6305, -81.2580]], label: 'El Valle → Santa Catalina (261 km · ~4h 45m)' },
+        { type: 'boat', coords: [[7.6305, -81.2580], [7.4750, -81.7560]], label: 'Boat day trip: Santa Catalina ↔ Coiba (~1h 15m)' },
+        { type: 'road', coords: [[7.6305, -81.2580], [7.5305, -80.0270]], label: 'Santa Catalina → Pedasí (256 km · ~4h 24m)' },
         { type: 'boat', coords: [[7.5305, -80.0270], [7.6280, -79.9980]], label: 'Boat day trip: Pedasí ↔ Isla Iguana (~20 min)' },
-        { type: 'road', coords: [[7.5305, -80.0270], [9.1150, -79.6980]], label: 'Pedasí → Gamboa (~4h)' },
-        { type: 'road', coords: [[9.1150, -79.6980], [9.0714, -79.3835]], label: 'Gamboa → PTY Airport Hotel (~1h)' }
+        { type: 'road', coords: [[7.5305, -80.0270], [9.1150, -79.6980]], label: 'Pedasí → Gamboa (330 km · ~5h 44m)' },
+        { type: 'road', coords: [[9.1150, -79.6980], [9.0714, -79.3835]], label: 'Gamboa → PTY Airport Hotel (46 km · ~1h)' }
       ],
       stops: [
         {
@@ -1339,8 +1339,8 @@
           nights: '3 nights (Tue–Fri, quiet!)',
           coords: [8.6010, -80.1300],
           place: 'El Valle de Antón (Outer Crater Hills)',
-          desc: 'Land at 08:05 AM and drive 2h straight up into cool volcanic crater air. Arriving Tuesday means zero weekend crowds—hike Cerro Gaital, explore cloud-forest trails, and shake off jet lag.',
-          transit: '2h from PTY airport'
+          desc: 'Land at 08:05 AM and drive up into cool volcanic crater air. Arriving Tuesday means zero weekend crowds—hike Cerro Gaital, explore cloud-forest trails, and shake off jet lag.',
+          transit: '149 km · ~2h 43m from PTY'
         },
         {
           dates: 'Jan 22 – Jan 29',
@@ -1349,15 +1349,15 @@
           coords: [7.6305, -81.2580],
           place: 'Santa Catalina (Playa Estero) + Coiba',
           desc: 'A full week to unpack, surf daily, read on quiet stretches of Playa Estero, and dedicate 1–2 days to snorkeling or diving Coiba National Park.',
-          transit: '3.5h drive from El Valle'
+          transit: '261 km · ~4h 45m from El Valle'
         },
         {
           dates: 'Jan 29 – Feb 1',
           nights: '3 nights',
           coords: [7.5305, -80.0270],
           place: 'Pedasí & Isla Iguana',
-          desc: 'Easy, paved drive into the friendliest corner of the Azuero Peninsula. Take a 20-min panga to Isla Iguana’s white-sand coral reef & frigatebird sanctuary, and stroll empty Playa Destiladeros.',
-          transit: '3.5h from Santa Catalina'
+          desc: 'Paved drive into the friendliest corner of the Azuero Peninsula. Take a 20-min panga to Isla Iguana’s white-sand coral reef & frigatebird sanctuary, and stroll empty Playa Destiladeros.',
+          transit: '256 km · ~4h 24m from Santa Catalina'
         },
         {
           dates: 'Feb 1 – Feb 3',
@@ -1365,31 +1365,31 @@
           coords: [9.1150, -79.6980],
           place: 'Gamboa (Soberanía Rainforest)',
           desc: 'Lush rainforest finale: Gatún Lake kayaking, Pipeline Road wildlife walk, sloths and monkeys right outside your balcony.',
-          transit: '4h drive from Pedasí'
+          transit: '330 km · ~5h 44m from Pedasí'
         },
         {
           dates: 'Feb 3 – Feb 4',
           nights: '1 night',
           coords: [9.0714, -79.3835],
           place: 'Near PTY Airport (Return Car)',
-          desc: 'Short 1h drive to PTY on Feb 3 afternoon, return the car, and rest close to the airport for your 09:00 AM flight on Feb 4.',
-          transit: '1h from Gamboa'
+          desc: 'Short drive to PTY on Feb 3 afternoon, return the car, and rest close to the airport for your 09:00 AM flight on Feb 4.',
+          transit: '46 km · ~1h from Gamboa'
         }
       ]
     },
     planC: {
       title: 'Plan C: Cloud Forest + Quiet Islands + Santa Catalina (1 wk) + Santa Fe',
       subtitle: 'Maximum ecological contrast (highland quetzals → uninhabited islands → surfing & Coiba) via a 1h flight to David + one-way car drop at PTY.',
-      chips: ['✈️ 1h Flight to David', '🚗 One-Way Car (DAV → PTY)', '🏝 Boca Brava + 🏄‍♂️ Surf', '⏱ All drives ≤ 3.5–4h'],
+      chips: ['✈️ 1h Flight to David', '🚗 One-Way Car (DAV → PTY)', '🏝 Boca Brava + 🏄‍♂️ Surf', '⏱ Longest leg: 5h 26m (Santa Fe → PTY)'],
       gmapsUrl: 'https://www.google.com/maps/dir/David,+Chiriqui,+Panama/Cerro+Punta,+Panama/Boca+Chica,+Chiriqui,+Panama/Playa+Estero,+Santa+Catalina,+Panama/Santa+Fe,+Veraguas,+Panama/Tocumen+International+Airport,+Panama',
       legs: [
         { type: 'flight', coords: [[9.0714, -79.3835], [8.3910, -82.4350]], label: 'Flight: Panama City → David (1h)' },
-        { type: 'road', coords: [[8.3910, -82.4350], [8.8530, -82.5730]], label: 'David → Cerro Punta (~1.5h)' },
-        { type: 'road', coords: [[8.8530, -82.5730], [8.2115, -82.2230]], label: 'Cerro Punta → Boca Chica / Boca Brava (~2h)' },
-        { type: 'road', coords: [[8.2115, -82.2230], [7.6305, -81.2580]], label: 'Boca Chica → Santa Catalina (~3.5h)' },
-        { type: 'boat', coords: [[7.6305, -81.2580], [7.4750, -81.7560]], label: 'Boat day trip: Santa Catalina ↔ Coiba (~1.25h)' },
-        { type: 'road', coords: [[7.6305, -81.2580], [8.5105, -81.0780]], label: 'Santa Catalina → Santa Fe (~2.5–3h)' },
-        { type: 'road', coords: [[8.5105, -81.0780], [9.0714, -79.3835]], label: 'Santa Fe → PTY Airport Hotel (~3.5–4h)' }
+        { type: 'road', coords: [[8.3910, -82.4350], [8.8530, -82.5730]], label: 'David → Cerro Punta (73 km · ~1h 42m)' },
+        { type: 'road', coords: [[8.8530, -82.5730], [8.2115, -82.2230]], label: 'Cerro Punta → Boca Chica (132 km · ~2h 41m)' },
+        { type: 'road', coords: [[8.2115, -82.2230], [7.6305, -81.2580]], label: 'Boca Chica → Santa Catalina (217 km · ~3h 54m)' },
+        { type: 'boat', coords: [[7.6305, -81.2580], [7.4750, -81.7560]], label: 'Boat day trip: Santa Catalina ↔ Coiba (~1h 15m)' },
+        { type: 'road', coords: [[7.6305, -81.2580], [8.5105, -81.0780]], label: 'Santa Catalina → Santa Fe (168 km · ~3h 12m)' },
+        { type: 'road', coords: [[8.5105, -81.0780], [9.0714, -79.3835]], label: 'Santa Fe → PTY Airport Hotel (315 km · ~5h 26m)' }
       ],
       stops: [
         {
@@ -1398,7 +1398,7 @@
           coords: [8.8530, -82.5730],
           place: 'Cerro Punta / Guadalupe (La Amistad)',
           desc: 'Land at PTY at 08:05 AM, catch a 1h flight to David, pick up a one-way rental car, and head into cool cloud forest on the quiet flank of Volcán Barú. Quetzals and serious trails.',
-          transit: '1h flight + 1.5h drive from David'
+          transit: '1h flight + 73 km (~1h 42m) from David'
         },
         {
           dates: 'Jan 22 – Jan 25',
@@ -1406,7 +1406,7 @@
           coords: [8.2115, -82.2230],
           place: 'Isla Boca Brava (Gulf of Chiriquí)',
           desc: 'Pure island hush—park in Boca Chica, take the 5-min boat across, kayak to uninhabited white-sand islets, listen to howler monkeys.',
-          transit: '2h drive + 5-min boat'
+          transit: '132 km · ~2h 41m + 5-min boat'
         },
         {
           dates: 'Jan 25 – Feb 1',
@@ -1415,7 +1415,7 @@
           coords: [7.6305, -81.2580],
           place: 'Santa Catalina (Playa Estero) + Coiba',
           desc: 'Your full week of surfing, reading, tanning, and 1–2 boat days to Coiba National Park.',
-          transit: '3.5h drive from Boca Chica'
+          transit: '217 km · ~3h 54m from Boca Chica'
         },
         {
           dates: 'Feb 1 – Feb 3',
@@ -1423,15 +1423,15 @@
           coords: [8.5105, -81.0780],
           place: 'Santa Fe, Veraguas',
           desc: 'Cool mountain village and waterfalls to split the drive back east.',
-          transit: '2.5–3h from Santa Catalina'
+          transit: '168 km · ~3h 12m from Santa Catalina'
         },
         {
           dates: 'Feb 3 – Feb 4',
           nights: '1 night',
           coords: [9.0714, -79.3835],
           place: 'Near PTY Airport (Return Car)',
-          desc: 'Drive 3.5–4h from Santa Fe on Feb 3, drop the rental car at PTY, and sleep near the airport for your 09:00 AM flight.',
-          transit: '3.5–4h from Santa Fe'
+          desc: 'Drive from Santa Fe on Feb 3, drop the rental car at PTY, and sleep near the airport for your 09:00 AM flight.',
+          transit: '315 km · ~5h 26m from Santa Fe'
         }
       ]
     }
