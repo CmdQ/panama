@@ -146,6 +146,100 @@
       margin-bottom: 1.5rem;
     }
 
+    /* Flight Strip */
+    .flights-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.15rem 1.35rem;
+      margin-top: 1.75rem;
+    }
+
+    .flights-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .flights-header h2 {
+      font-size: 1.15rem;
+      margin: 0;
+    }
+
+    .flights-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .flights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .flight-dir {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .flight-dir-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ocean);
+    }
+
+    .flight-leg {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.25rem 0.75rem;
+      align-items: baseline;
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .flight-leg:first-of-type {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .flight-code {
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--forest);
+      white-space: nowrap;
+    }
+
+    .flight-route {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .flight-meta {
+      grid-column: 1 / -1;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .flight-missing {
+      background: #fdf6f3;
+      border: 1px dashed #e2a48f;
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.82rem;
+      color: #8f3f27;
+    }
+
     /* Map */
     .map-shell {
       background: var(--surface);
@@ -743,7 +837,7 @@
 
 <header>
   <div class="container">
-    <div class="eyebrow">Jan 18 – Feb 4 · 17 Nights · Peak Pacific Dry Season</div>
+    <div class="eyebrow">Jan 18 – Feb 4 · 16 Nights in Panama (Jan 19 – Feb 4) · Peak Pacific Dry Season</div>
     <h1>Panama, Slowly.</h1>
     <p class="hero-sub">
       A crowd-free, linger-first guide built around quiet rainforest, wild Pacific coastlines, wildlife, and active days—with zero Instagram queues, no city slog, and all overland hops kept under ~4 hours.
@@ -760,16 +854,53 @@
 
 <nav>
   <div class="container nav-inner">
+    <a href="#flights">Flights</a>
     <a href="#map-section">Interactive Map</a>
     <a href="#areas">Areas to Explore</a>
     <a href="#week-stay">1-Week Base &amp; Santa Catalina</a>
-    <a href="#itineraries">17-Day Plans</a>
+    <a href="#itineraries">16-Night Plans</a>
     <a href="#logistics">Car vs. No Car</a>
     <a href="#skip">Where to Skip</a>
   </div>
 </nav>
 
 <main class="container">
+
+  <!-- FLIGHTS REFERENCE -->
+  <div id="flights" class="flights-card">
+    <div class="flights-header">
+      <h2>✈️ Flights (All Times Local)</h2>
+      <span class="flights-note">WestJet · Confirmed · YVR (PST) · YYC (MST) · PTY (EST)</span>
+    </div>
+    <div class="flights-grid">
+      <div class="flight-dir">
+        <div class="flight-dir-label">Outbound · Mon Jan 18 → Tue Jan 19</div>
+        <div class="flight-leg">
+          <span class="flight-code">WS 124</span>
+          <span class="flight-route">YVR 19:00 → YYC 21:30</span>
+          <span class="flight-meta">Mon, 18 Jan · Departs Vancouver Main Terminal (PST) → Arrives Calgary (MST) · 2h 15m layover</span>
+        </div>
+        <div class="flight-leg">
+          <span class="flight-code">WS 2266</span>
+          <span class="flight-route">YYC 23:45 → PTY 08:05 (+1 day)</span>
+          <span class="flight-meta">Mon, 18 Jan – Tue, 19 Jan · Overnight to Panama City (arrives Tue morning local EST)</span>
+        </div>
+      </div>
+      <div class="flight-dir">
+        <div class="flight-dir-label">Return · Thu Feb 4</div>
+        <div class="flight-leg">
+          <span class="flight-code">WS 2267</span>
+          <span class="flight-route">PTY 09:00 → YYC 16:00</span>
+          <span class="flight-meta">Thu, 4 Feb · Departs Panama City (EST) → Arrives Calgary (MST) · 1h 15m layover</span>
+        </div>
+        <div class="flight-leg">
+          <span class="flight-code">WS 123</span>
+          <span class="flight-route">YYC 17:15 → YVR 18:00</span>
+          <span class="flight-meta">Thu, 4 Feb · Departs Calgary (MST) → Arrives Vancouver Main Terminal (PST)</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MAP SECTION -->
   <section id="map-section">
@@ -781,10 +912,9 @@
       <div class="map-toolbar">
         <div class="btn-group" id="route-buttons">
           <button class="active" data-route="none">All Pins</button>
-          <button data-route="planA">Plan A (Cambutal)</button>
-          <button data-route="planAPlus">Plan A+ (Santa Catalina 1 wk)</button>
-          <button data-route="planB">Plan B (Boca Brava)</button>
-          <button data-route="planBPlus">Plan B+ (Santa Catalina 1 wk)</button>
+          <button data-route="planA">Plan A (Santa Fe + Santa Catalina)</button>
+          <button data-route="planB">Plan B (El Valle + Santa Catalina + Pedasí)</button>
+          <button data-route="planC">Plan C (Highlands + Boca Brava + Santa Catalina)</button>
         </div>
         <button id="toggle-skip">Show Skip Zones</button>
       </div>
@@ -821,9 +951,9 @@
 
   <!-- 1-WEEK BASE SHOWDOWN + SANTA CATALINA -->
   <section id="week-stay">
-    <h2>The 1-Week Base Showdown (Including Santa Catalina)</h2>
+    <h2>Your 1-Week Base: Santa Catalina (Playa Estero)</h2>
     <p class="section-lead">
-      Your wife's suggestion of <strong>Santa Catalina</strong> is a strong contender—especially if surfing and marine wildlife are high on your list. Here is how it stacks up honestly against <strong>Cambutal</strong> and <strong>Isla Boca Brava</strong> for a full week of calming down, tanning, and reading.
+      With Cambutal crossed off as too remote, <strong>Santa Catalina</strong> is the clear anchor for your 7-night decompression week—combining surfing, Coiba marine wildlife, friendly low-key dining, and quiet beachfront on the Playa Estero side. <strong>Isla Boca Brava</strong> remains a great shorter stop (or calm, no-surf alternative).
     </p>
 
     <div class="showdown-grid">
@@ -831,7 +961,7 @@
         <div class="base-header">
           <div>
             <h3>Santa Catalina (Playa Estero)</h3>
-            <div style="font-size:0.84rem;color:var(--muted)">Wife's Pick · Surf + Coiba Marine Reserve</div>
+            <div style="font-size:0.84rem;color:var(--muted)">Top Pick · Surf + Coiba Marine Reserve</div>
           </div>
           <span class="tag-pill">Best Overall Balance</span>
         </div>
@@ -843,7 +973,7 @@
           <div class="bar-row"><span>Surfing</span><div class="bar-track"><div class="bar-fill accent" style="width:95%"></div></div><span>9.5</span></div>
           <div class="bar-row"><span>Tan &amp; Read</span><div class="bar-track"><div class="bar-fill accent" style="width:85%"></div></div><span>8.5</span></div>
           <div class="bar-row"><span>Wildlife</span><div class="bar-track"><div class="bar-fill accent" style="width:95%"></div></div><span>9.5</span></div>
-          <div class="bar-row"><span>No-Car Friendly</span><div class="bar-track"><div class="bar-fill accent" style="width:85%"></div></div><span>8.5</span></div>
+          <div class="bar-row"><span>Logistics Ease</span><div class="bar-track"><div class="bar-fill accent" style="width:88%"></div></div><span>8.8</span></div>
         </div>
         <div style="font-size:0.85rem;color:var(--muted)">
           <strong>Good to know:</strong> You’ll see fellow surfers, divers, and friendly locals—generally a warm, zero-hustle crowd rather than a party scene. Stay near <strong>Playa Estero</strong> or a quiet hillside bungalow so you can choose when to wander in for a good dinner.
@@ -853,31 +983,8 @@
       <div class="base-card">
         <div class="base-header">
           <div>
-            <h3>Cambutal (Azuero Peninsula)</h3>
-            <div style="font-size:0.84rem;color:var(--muted)">Dead-End Valley · Surf + Jungle</div>
-          </div>
-          <span class="tag-pill" style="background:#e6f2ec;color:#1b4332">Max Solitude</span>
-        </div>
-        <p style="font-size:0.9rem">
-          Where the road literally ends at Cerro Hoya National Park. Empty dark-sand beaches, howler monkeys and scarlet macaws in the trees, and uncrowded surf breaks (411, Corto Circuito, Dinosaurios).
-        </p>
-        <div class="bars">
-          <div class="bar-row"><span>Solitude</span><div class="bar-track"><div class="bar-fill" style="width:98%"></div></div><span>9.8</span></div>
-          <div class="bar-row"><span>Surfing</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span>8.2</span></div>
-          <div class="bar-row"><span>Tan &amp; Read</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span>9.2</span></div>
-          <div class="bar-row"><span>Wildlife</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span>8.8</span></div>
-          <div class="bar-row"><span>No-Car Friendly</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><span>2.0</span></div>
-        </div>
-        <div style="font-size:0.85rem;color:var(--muted)">
-          <strong>Watch-out:</strong> Needs a rental car (SUV recommended) and has very few restaurants/shops. Pure decompression, less snorkeling than Coiba.
-        </div>
-      </div>
-
-      <div class="base-card">
-        <div class="base-header">
-          <div>
             <h3>Isla Boca Brava / Boca Chica</h3>
-            <div style="font-size:0.84rem;color:var(--muted)">Quiet Island · Kayaking &amp; Islets</div>
+            <div style="font-size:0.84rem;color:var(--muted)">Alternative / 3-Night Add-On · Kayaking &amp; Islets</div>
           </div>
           <span class="tag-pill" style="background:#e6f2f5;color:#1e5f74">Island Serenity</span>
         </div>
@@ -885,35 +992,34 @@
           No roads, no nightlife, monkeys howling at sunrise, and uninhabited white-sand islands a kayak or short boat ride away in the Gulf of Chiriquí Marine Park.
         </p>
         <div class="bars">
-          <div class="bar-row"><span>Solitude</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span>9.2</span></div>
+          <div class="bar-row"><span>Low-Key Vibe</span><div class="bar-track"><div class="bar-fill" style="width:94%"></div></div><span>9.4</span></div>
           <div class="bar-row"><span>Surfing</span><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div><span>1.5</span></div>
           <div class="bar-row"><span>Tan &amp; Read</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div><span>9.5</span></div>
           <div class="bar-row"><span>Wildlife</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span>8.8</span></div>
-          <div class="bar-row"><span>No-Car Friendly</span><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><span>7.0</span></div>
+          <div class="bar-row"><span>Logistics Ease</span><div class="bar-track"><div class="bar-fill" style="width:74%"></div></div><span>7.4</span></div>
         </div>
         <div style="font-size:0.85rem;color:var(--muted)">
-          <strong>Watch-out:</strong> No surfing here—it's calm bay water for kayaking, swimming, and island-hopping.
+          <strong>Best role now:</strong> Rather than competing with Santa Catalina for the full week, it shines as a 3-night island stop in <strong>Plan C</strong> before you head to Santa Catalina.
         </div>
       </div>
     </div>
 
     <div class="verdict-box">
-      <strong>Verdict on Santa Catalina for 1 week:</strong> With the nuance that friendly, low-key company is welcome (just no hustle or party noise), <strong>Santa Catalina might actually be your sweet spot.</strong> It gives you great surfing (gentle beach break at Playa Estero + iconic point break at La Punta), easy access to Coiba’s reefs, a few genuinely nice small restaurants where you aren’t treated like a walking wallet, and the option to skip renting a car. Staying on the <strong>Playa Estero</strong> end gives you quiet sand and forest right outside your door while keeping town an easy walk away. Choose <strong>Cambutal</strong> instead only if you want near-total seclusion and are happy renting an SUV; choose <strong>Isla Boca Brava</strong> if you'd rather swap surfing for calm island kayaking.
+      <strong>What opens up without Cambutal:</strong> Dropping the deep Azuero peninsula frees up easy, well-paved routes to pair with Santa Catalina—specifically <strong>El Valle de Antón</strong> (cool volcanic crater ridges, ~2h from PTY, peaceful mid-week) and <strong>Pedasí &amp; Isla Iguana</strong> (charming authentic Azuero coastal town + white-sand coral reef wildlife refuge, far easier to reach than Cambutal).
     </div>
   </section>
 
   <!-- ITINERARIES SECTION -->
   <section id="itineraries">
-    <h2>17-Day Slow Itineraries (Jan 18 – Feb 4)</h2>
+    <h2>16-Night Slow Itineraries (Jan 19 – Feb 4 in Panama)</h2>
     <p class="section-lead">
-      Four complete options—two original and two tailored around making <strong>Santa Catalina</strong> your 1-week base. Every overland hop stays under ~4 hours, and all skip Panama City.
+      All three plans anchor on <strong>7 nights in Santa Catalina</strong>, keep overland hops under ~4 hours, skip Panama City, and end with <strong>returning the rental car and sleeping near PTY on Feb 3</strong> for your <strong>09:00 AM</strong> flight (WS 2267).
     </p>
 
     <div class="plan-tabs" id="plan-tabs">
-      <button class="active-accent" data-plan="planAPlus">Plan A+: Mountains + Santa Catalina (1 wk)</button>
-      <button data-plan="planBPlus">Plan B+: Highlands + Boca Brava + Santa Catalina (1 wk)</button>
-      <button data-plan="planA">Plan A: Mountains + Cambutal (1 wk)</button>
-      <button data-plan="planB">Plan B: Highlands + Boca Brava (1 wk) + Coiba</button>
+      <button class="active-accent" data-plan="planA">Plan A: Gamboa + Santa Fe + Santa Catalina + El Valle</button>
+      <button data-plan="planB">Plan B (New): El Valle + Santa Catalina + Pedasí &amp; Isla Iguana</button>
+      <button data-plan="planC">Plan C: Cerro Punta + Boca Brava + Santa Catalina + Santa Fe</button>
     </div>
 
     <div class="plan-panel" id="plan-panel"></div>
@@ -927,11 +1033,11 @@
     </p>
     <div class="two-col">
       <div class="info-box">
-        <h3>🚗 Renting a Car (Best for Plan A / Cambutal)</h3>
+        <h3>🚗 Renting a Car (Plans A, B &amp; C)</h3>
         <ul>
-          <li><strong>Unlocks real emptiness:</strong> Lets you reach trailheads in Santa Fe, dead-end Cambutal, and remote eco-lodges without relying on schedules.</li>
-          <li><strong>What to rent:</strong> A compact SUV with decent ground clearance (not strictly 4x4 in dry season, just clearance for rural gravel roads).</li>
-          <li><strong>Tip:</strong> Pick up directly at Tocumen Airport (PTY) and bypass Panama City via the Corredor Sur/Norte or head straight west.</li>
+          <li><strong>Unlocks real emptiness:</strong> Lets you reach quiet trailheads in Santa Fe &amp; El Valle, beaches around Pedasí, and hillside bungalows around Santa Catalina on your own schedule.</li>
+          <li><strong>What to rent:</strong> A compact SUV with decent ground clearance (not strictly 4x4 in dry season—all main routes in Plans A–C are paved, with short gravel access roads).</li>
+          <li><strong>Clean exit on Feb 3:</strong> Pick up at PTY on Jan 19 (or David for Plan C one-way) and return at PTY on Feb 3 afternoon, then sleep 5–10 min from the terminal for your 09:00 AM WS 2267 flight.</li>
         </ul>
       </div>
       <div class="info-box">
@@ -966,7 +1072,7 @@
       </div>
       <div class="skip-card">
         <h4>Playa Venao (Center)</h4>
-        <p>Turned into a loud beach-club and digital-nomad strip. Keep driving west to Cambutal for the real wild Azuero coast.</p>
+        <p>Turned into a loud beach-club and digital-nomad strip. Stay around Pedasí / Playa Destiladeros or head to Santa Catalina instead.</p>
       </div>
       <div class="skip-card">
         <h4>Panama City &amp; Colón</h4>
@@ -1007,22 +1113,41 @@
       ]
     },
     {
-      id: 'cambutal',
-      name: 'Cambutal & Cerro Hoya',
-      region: 'Azuero Peninsula',
-      coords: [7.2450, -80.4660],
-      isBase: true,
-      noCar: false,
-      categories: ['base', 'surf', 'forest'],
-      img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cambutal_Los_Santos_Panama_01.jpg?width=900',
-      imgAlt: 'Empty dark-sand Pacific beach in Cambutal, Los Santos, Panama',
-      summary: 'A dead-end coastal valley where Cerro Hoya’s untouched rainforest drops straight into the Pacific. Almost no tourists, zero touts, guaranteed dry-season sun, and uncrowded surf breaks.',
-      wildlife: 'Howler monkeys, scarlet macaws, sea turtles, coatis, tropical dry & rain forest birds',
-      sportif: 'Uncrowded surfing (411, Dinosaurios), kayaking, Cerro Hoya National Park jungle hikes',
-      car: 'Yes — compact SUV strongly recommended',
+      id: 'el-valle',
+      name: 'El Valle de Antón (Outer Hills)',
+      region: 'Coclé Volcanic Crater',
+      coords: [8.6010, -80.1300],
+      isBase: false,
+      noCar: true,
+      categories: ['nocar', 'forest'],
+      img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Scenery_in_El_Valle_de_Anton_(02).jpg?width=900',
+      imgAlt: 'Lush green volcanic crater hills of El Valle de Antón, Panama',
+      summary: 'A cool, leafy village nestled inside an extinct volcanic crater just ~2h from PTY. Best visited mid-week (Tue–Fri) when it’s deeply peaceful—great forested rim hikes, waterfalls, and botanical gardens.',
+      wildlife: 'Golden frogs (conservation center), sloths, toucans, hummingbirds, cloud-forest orchids',
+      sportif: 'Cerro Gaital & La India Dormida ridge hikes, mountain biking, waterfall treks, hot springs',
+      car: 'Easy 2h paved drive from PTY; car great for outer trailheads',
       links: [
-        { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Cambutal+Los+Santos+Panama' },
-        { label: 'Cerro Hoya NP', url: 'https://en.wikipedia.org/wiki/Cerro_Hoya_National_Park' }
+        { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=El+Valle+de+Anton+Panama' },
+        { label: 'Cerro Gaital', url: 'https://en.wikipedia.org/wiki/El_Valle_de_Ant%C3%B3n' }
+      ]
+    },
+    {
+      id: 'pedasi',
+      name: 'Pedasí & Isla Iguana',
+      region: 'Azuero Peninsula',
+      coords: [7.5305, -80.0270],
+      isBase: false,
+      noCar: false,
+      categories: ['surf'],
+      img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Isla_iguana_beach.jpg?width=900',
+      imgAlt: 'White sand coral beach on Isla Iguana off Pedasí, Panama',
+      summary: 'A warm, authentic Panamanian coastal town—far easier to reach than Cambutal, with zero hard sell. Launching point for 20-min boat trips to Isla Iguana’s white-sand coral reef and frigatebird sanctuary.',
+      wildlife: '5,000+ magnificent frigatebirds, black iguanas, sea turtles, coral reef fish, dolphins',
+      sportif: 'Coral reef snorkeling at Isla Iguana, kayaking, long quiet beach walks (Playa Destiladeros / El Toro)',
+      car: 'Yes — easy paved highway all the way, great for exploring nearby quiet beaches',
+      links: [
+        { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Pedasi+Los+Santos+Panama' },
+        { label: 'Isla Iguana Refuge', url: 'https://en.wikipedia.org/wiki/Isla_Iguana_Wildlife_Refuge' }
       ]
     },
     {
@@ -1127,7 +1252,7 @@
     { name: 'Bocas del Toro', coords: [9.3403, -82.2420], reason: 'Loud party hub, touristy, often rainy in January.' },
     { name: 'San Blas (Guna Yala)', coords: [9.5700, -78.8200], reason: 'Instagram-queue day trips, transactional logistics.' },
     { name: 'Boquete Town', coords: [8.7802, -82.4414], reason: 'Busy expat/tour-bus town — use Cerro Punta instead.' },
-    { name: 'Playa Venao (Center)', coords: [7.4320, -80.1930], reason: 'Loud beach-club & digital-nomad strip — go to Cambutal.' },
+    { name: 'Playa Venao (Center)', coords: [7.4320, -80.1930], reason: 'Loud beach-club & digital-nomad strip — stay near Pedasí or Santa Catalina instead.' },
     { name: 'Colón', coords: [9.3545, -79.9001], reason: 'Genuine crime issues, no reason to visit.' }
   ];
 
@@ -1137,59 +1262,125 @@
   ];
 
   const PLANS = {
-    planAPlus: {
-      title: 'Plan A+: Central Forest + Santa Catalina (1-Week Base)',
-      subtitle: 'Best all-rounder if your wife wants Santa Catalina + surfing without internal flights. Works with OR without a rental car.',
-      chips: ['🚗 Car Optional', '✈️ No Domestic Flights', '🏄‍♂️ 7 Nights Surfing + Coiba', '⏱ Longest hop: ~3.5–4h'],
-      gmapsUrl: 'https://www.google.com/maps/dir/Tocumen+International+Airport,+Panama/Gamboa,+Panama/Santa+Fe,+Veraguas,+Panama/Playa+Estero,+Santa+Catalina,+Panama/Altos+de+Campana,+Panama/Tocumen+International+Airport,+Panama',
+    planA: {
+      title: 'Plan A: Rainforest + Cloud Forest + Santa Catalina (1 wk) + Crater Hills',
+      subtitle: 'No domestic flights, smooth loop with a rental car, and maximum green-forest contrast before and after your beach/surf week.',
+      chips: ['🚗 Rental Car (PTY → PTY)', '✈️ No Domestic Flights', '🏄‍♂️ 7 Nights Santa Catalina', '⏱ Max hop ~3.5h'],
+      gmapsUrl: 'https://www.google.com/maps/dir/Tocumen+International+Airport,+Panama/Gamboa,+Panama/Santa+Fe,+Veraguas,+Panama/Playa+Estero,+Santa+Catalina,+Panama/El+Valle+de+Anton,+Panama/Tocumen+International+Airport,+Panama',
       legs: [
         { type: 'road', coords: [[9.0714, -79.3835], [9.1150, -79.6980]], label: 'PTY → Gamboa (~1h)' },
         { type: 'road', coords: [[9.1150, -79.6980], [8.5105, -81.0780]], label: 'Gamboa → Santa Fe (~3.5h)' },
         { type: 'road', coords: [[8.5105, -81.0780], [7.6305, -81.2580]], label: 'Santa Fe → Santa Catalina (~2.5–3h)' },
         { type: 'boat', coords: [[7.6305, -81.2580], [7.4750, -81.7560]], label: 'Boat day trip: Santa Catalina ↔ Coiba (~1.25h)' },
-        { type: 'road', coords: [[7.6305, -81.2580], [8.6850, -79.9200]], label: 'Santa Catalina → Altos de Campana (~3.5–4h)' },
-        { type: 'road', coords: [[8.6850, -79.9200], [9.0714, -79.3835]], label: 'Altos de Campana → PTY (~1.5h)' }
+        { type: 'road', coords: [[7.6305, -81.2580], [8.6010, -80.1300]], label: 'Santa Catalina → El Valle de Antón (~3.5h)' },
+        { type: 'road', coords: [[8.6010, -80.1300], [9.0714, -79.3835]], label: 'El Valle → PTY Airport Hotel (~2h)' }
       ],
       stops: [
         {
-          dates: 'Jan 18 – Jan 21',
-          nights: '3 nights',
+          dates: 'Jan 19 – Jan 21',
+          nights: '2 nights',
           coords: [9.1150, -79.6980],
           place: 'Gamboa (Soberanía Rainforest)',
-          desc: 'Head straight from PTY airport into the rainforest—skip Panama City. Decompress from travel, kayak Gatún Lake, walk Pipeline Road at dawn for sloths and toucans.',
+          desc: 'Land at PTY at 08:05 AM, pick up your car, and head straight into the rainforest—skip Panama City. Recover from the red-eye, kayak Gatún Lake, walk Pipeline Road at dawn for sloths and toucans.',
           transit: '1h from PTY airport'
         },
         {
-          dates: 'Jan 21 – Jan 26',
-          nights: '5 nights',
+          dates: 'Jan 21 – Jan 25',
+          nights: '4 nights',
           coords: [8.5105, -81.0780],
           place: 'Santa Fe, Veraguas',
           desc: 'Cool mountain serenity in an authentic village. Hike empty cloud-forest ridges, swim under hidden waterfalls, read in a hammock with mountain breezes.',
-          transit: '3.5h drive (or bus via Santiago)'
+          transit: '3.5h drive'
         },
         {
-          dates: 'Jan 26 – Feb 2',
+          dates: 'Jan 25 – Feb 1',
           nights: '7 nights · 1-Week Base',
           isBase: true,
           coords: [7.6305, -81.2580],
-          place: 'Santa Catalina (Playa Estero side) + Coiba',
-          desc: 'Your full week to settle in, tan, read, surf Playa Estero / La Punta, and take 1–2 boat days out to Coiba National Park for reefs, turtles, and sharks. Staying on the Playa Estero end keeps it calm and unhurried.',
+          place: 'Santa Catalina (Playa Estero) + Coiba',
+          desc: 'Your full week to settle in, tan, read, surf Playa Estero / La Punta, and take 1–2 boat days out to Coiba National Park for reefs, turtles, and sharks.',
           transit: '2.5–3h from Santa Fe'
         },
         {
-          dates: 'Feb 2 – Feb 4',
-          nights: '2 nights',
-          coords: [8.6850, -79.9200],
-          place: 'Altos de Campana (or El Valle outer hills)',
-          desc: 'Breaks the return to PTY cleanly so you never face a 5.5h slog. Misty forest trails, birding, and an easy 1.5h hop to the airport on Feb 4.',
-          transit: '3.5–4h from Santa Catalina · 1.5h to PTY'
+          dates: 'Feb 1 – Feb 3',
+          nights: '2 nights (Mon–Wed, quiet!)',
+          coords: [8.6010, -80.1300],
+          place: 'El Valle de Antón (Outer Crater Hills)',
+          desc: 'Cool volcanic crater rim hikes (Cerro Gaital), waterfalls, and gardens—visited Mon–Wed so you miss the weekend city crowds entirely.',
+          transit: '3.5h from Santa Catalina'
+        },
+        {
+          dates: 'Feb 3 – Feb 4',
+          nights: '1 night',
+          coords: [9.0714, -79.3835],
+          place: 'Near PTY Airport (Return Car)',
+          desc: 'Easy 2h afternoon drive from El Valle, drop off the rental car at PTY, and sleep 5–10 minutes from the terminal for your 09:00 AM WS 2267 flight.',
+          transit: '2h from El Valle · 10 min to PTY'
         }
       ]
     },
-    planBPlus: {
-      title: 'Plan B+: Cloud Forest + Quiet Islands + Santa Catalina (1-Week Base)',
-      subtitle: 'Maximum ecological contrast (highland quetzals → empty islands → surfing & Coiba) by flying 1h west to David on arrival.',
-      chips: ['✈️ 1h Flight to David', '🚗 Car Optional', '🏝 Islands + 🏄‍♂️ Surf', '⏱ All overland hops ≤ 3.5h'],
+    planB: {
+      title: 'Plan B (New): Crater Hills + Santa Catalina (1 wk) + Pedasí & Isla Iguana + Gamboa',
+      subtitle: 'Replaces Cambutal with easier, charming Pedasí & white-sand Isla Iguana—plus mid-week El Valle and a rainforest finale near PTY.',
+      chips: ['🚗 Rental Car (PTY → PTY)', '✈️ No Domestic Flights', '🏝 Coiba + Isla Iguana', '⏱ Paved roads, ≤ 3.5–4h'],
+      gmapsUrl: 'https://www.google.com/maps/dir/Tocumen+International+Airport,+Panama/El+Valle+de+Anton,+Panama/Playa+Estero,+Santa+Catalina,+Panama/Pedasi,+Los+Santos,+Panama/Gamboa,+Panama/Tocumen+International+Airport,+Panama',
+      legs: [
+        { type: 'road', coords: [[9.0714, -79.3835], [8.6010, -80.1300]], label: 'PTY → El Valle de Antón (~2h)' },
+        { type: 'road', coords: [[8.6010, -80.1300], [7.6305, -81.2580]], label: 'El Valle → Santa Catalina (~3.5h)' },
+        { type: 'boat', coords: [[7.6305, -81.2580], [7.4750, -81.7560]], label: 'Boat day trip: Santa Catalina ↔ Coiba (~1.25h)' },
+        { type: 'road', coords: [[7.6305, -81.2580], [7.5305, -80.0270]], label: 'Santa Catalina → Pedasí (~3.5h via Chitré)' },
+        { type: 'boat', coords: [[7.5305, -80.0270], [7.6280, -79.9980]], label: 'Boat day trip: Pedasí ↔ Isla Iguana (~20 min)' },
+        { type: 'road', coords: [[7.5305, -80.0270], [9.1150, -79.6980]], label: 'Pedasí → Gamboa (~4h)' },
+        { type: 'road', coords: [[9.1150, -79.6980], [9.0714, -79.3835]], label: 'Gamboa → PTY Airport Hotel (~1h)' }
+      ],
+      stops: [
+        {
+          dates: 'Jan 19 – Jan 22',
+          nights: '3 nights (Tue–Fri, quiet!)',
+          coords: [8.6010, -80.1300],
+          place: 'El Valle de Antón (Outer Crater Hills)',
+          desc: 'Land at 08:05 AM and drive 2h straight up into cool volcanic crater air. Arriving Tuesday means zero weekend crowds—hike Cerro Gaital, explore cloud-forest trails, and shake off jet lag.',
+          transit: '2h from PTY airport'
+        },
+        {
+          dates: 'Jan 22 – Jan 29',
+          nights: '7 nights · 1-Week Base',
+          isBase: true,
+          coords: [7.6305, -81.2580],
+          place: 'Santa Catalina (Playa Estero) + Coiba',
+          desc: 'A full week to unpack, surf daily, read on quiet stretches of Playa Estero, and dedicate 1–2 days to snorkeling or diving Coiba National Park.',
+          transit: '3.5h drive from El Valle'
+        },
+        {
+          dates: 'Jan 29 – Feb 1',
+          nights: '3 nights',
+          coords: [7.5305, -80.0270],
+          place: 'Pedasí & Isla Iguana',
+          desc: 'Easy, paved drive into the friendliest corner of the Azuero Peninsula. Take a 20-min panga to Isla Iguana’s white-sand coral reef & frigatebird sanctuary, and stroll empty Playa Destiladeros.',
+          transit: '3.5h from Santa Catalina'
+        },
+        {
+          dates: 'Feb 1 – Feb 3',
+          nights: '2 nights',
+          coords: [9.1150, -79.6980],
+          place: 'Gamboa (Soberanía Rainforest)',
+          desc: 'Lush rainforest finale: Gatún Lake kayaking, Pipeline Road wildlife walk, sloths and monkeys right outside your balcony.',
+          transit: '4h drive from Pedasí'
+        },
+        {
+          dates: 'Feb 3 – Feb 4',
+          nights: '1 night',
+          coords: [9.0714, -79.3835],
+          place: 'Near PTY Airport (Return Car)',
+          desc: 'Short 1h drive to PTY on Feb 3 afternoon, return the car, and rest close to the airport for your 09:00 AM flight on Feb 4.',
+          transit: '1h from Gamboa'
+        }
+      ]
+    },
+    planC: {
+      title: 'Plan C: Cloud Forest + Quiet Islands + Santa Catalina (1 wk) + Santa Fe',
+      subtitle: 'Maximum ecological contrast (highland quetzals → uninhabited islands → surfing & Coiba) via a 1h flight to David + one-way car drop at PTY.',
+      chips: ['✈️ 1h Flight to David', '🚗 One-Way Car (DAV → PTY)', '🏝 Boca Brava + 🏄‍♂️ Surf', '⏱ All drives ≤ 3.5–4h'],
       gmapsUrl: 'https://www.google.com/maps/dir/David,+Chiriqui,+Panama/Cerro+Punta,+Panama/Boca+Chica,+Chiriqui,+Panama/Playa+Estero,+Santa+Catalina,+Panama/Santa+Fe,+Veraguas,+Panama/Tocumen+International+Airport,+Panama',
       legs: [
         { type: 'flight', coords: [[9.0714, -79.3835], [8.3910, -82.4350]], label: 'Flight: Panama City → David (1h)' },
@@ -1198,15 +1389,15 @@
         { type: 'road', coords: [[8.2115, -82.2230], [7.6305, -81.2580]], label: 'Boca Chica → Santa Catalina (~3.5h)' },
         { type: 'boat', coords: [[7.6305, -81.2580], [7.4750, -81.7560]], label: 'Boat day trip: Santa Catalina ↔ Coiba (~1.25h)' },
         { type: 'road', coords: [[7.6305, -81.2580], [8.5105, -81.0780]], label: 'Santa Catalina → Santa Fe (~2.5–3h)' },
-        { type: 'road', coords: [[8.5105, -81.0780], [9.0714, -79.3835]], label: 'Santa Fe → PTY (~3.5–4h)' }
+        { type: 'road', coords: [[8.5105, -81.0780], [9.0714, -79.3835]], label: 'Santa Fe → PTY Airport Hotel (~3.5–4h)' }
       ],
       stops: [
         {
-          dates: 'Jan 18 – Jan 22',
-          nights: '4 nights',
+          dates: 'Jan 19 – Jan 22',
+          nights: '3 nights',
           coords: [8.8530, -82.5730],
           place: 'Cerro Punta / Guadalupe (La Amistad)',
-          desc: 'Fly 1h from Panama City to David, then head up into cool cloud forest on the quiet side of Volcán Barú. Quetzal spotting, serious trails, zero Boquete crowds.',
+          desc: 'Land at PTY at 08:05 AM, catch a 1h flight to David, pick up a one-way rental car, and head into cool cloud forest on the quiet flank of Volcán Barú. Quetzals and serious trails.',
           transit: '1h flight + 1.5h drive from David'
         },
         {
@@ -1214,7 +1405,7 @@
           nights: '3 nights',
           coords: [8.2115, -82.2230],
           place: 'Isla Boca Brava (Gulf of Chiriquí)',
-          desc: 'Pure island hush—howler monkeys in the canopy, sea kayaking to uninhabited white-sand islets, sunset swims.',
+          desc: 'Pure island hush—park in Boca Chica, take the 5-min boat across, kayak to uninhabited white-sand islets, listen to howler monkeys.',
           transit: '2h drive + 5-min boat'
         },
         {
@@ -1223,114 +1414,24 @@
           isBase: true,
           coords: [7.6305, -81.2580],
           place: 'Santa Catalina (Playa Estero) + Coiba',
-          desc: 'A full week to unpack, surf daily, read on quiet stretches of Playa Estero, and dedicate 1–2 days to snorkeling or diving Coiba National Park.',
-          transit: '3.5h from Boca Chica'
+          desc: 'Your full week of surfing, reading, tanning, and 1–2 boat days to Coiba National Park.',
+          transit: '3.5h drive from Boca Chica'
         },
         {
-          dates: 'Feb 1 – Feb 4',
-          nights: '3 nights',
-          coords: [8.5105, -81.0780],
-          place: 'Santa Fe, Veraguas → PTY',
-          desc: 'Cool off in the Veraguas mountains before heading home. Breaks the drive back to Tocumen into two relaxed legs.',
-          transit: '2.5–3h from Santa Catalina · 3.5–4h to PTY'
-        }
-      ]
-    },
-    planA: {
-      title: 'Plan A: Central Mountains + Wild Cambutal (1-Week Base)',
-      subtitle: 'Maximum solitude and zero tourists. Best if you are happy renting a compact SUV and want empty beaches + surf + jungle.',
-      chips: ['🚗 Compact SUV Required', '🤫 Maximum Solitude', '🏄‍♂️ Empty Surf Breaks', '⏱ Hops ≤ 4h'],
-      gmapsUrl: 'https://www.google.com/maps/dir/Tocumen+International+Airport,+Panama/Gamboa,+Panama/Santa+Fe,+Veraguas,+Panama/Cambutal,+Los+Santos,+Panama/Altos+de+Campana,+Panama/Tocumen+International+Airport,+Panama',
-      legs: [
-        { type: 'road', coords: [[9.0714, -79.3835], [9.1150, -79.6980]], label: 'PTY → Gamboa (~1h)' },
-        { type: 'road', coords: [[9.1150, -79.6980], [8.5105, -81.0780]], label: 'Gamboa → Santa Fe (~3h)' },
-        { type: 'road', coords: [[8.5105, -81.0780], [7.2450, -80.4660]], label: 'Santa Fe → Cambutal (~3.5–4h)' },
-        { type: 'road', coords: [[7.2450, -80.4660], [8.6850, -79.9200]], label: 'Cambutal → Altos de Campana (~3.5–4h)' },
-        { type: 'road', coords: [[8.6850, -79.9200], [9.0714, -79.3835]], label: 'Altos de Campana → PTY (~1.5h)' }
-      ],
-      stops: [
-        {
-          dates: 'Jan 18 – Jan 21',
-          nights: '3 nights',
-          coords: [9.1150, -79.6980],
-          place: 'Gamboa or Altos de Campana',
-          desc: 'Shake off jet lag in quiet rainforest ~1h from PTY. Kayaking, sloths, and birding without entering Panama City.',
-          transit: '1–1.5h from PTY'
-        },
-        {
-          dates: 'Jan 21 – Jan 26',
-          nights: '5 nights',
+          dates: 'Feb 1 – Feb 3',
+          nights: '2 nights',
           coords: [8.5105, -81.0780],
           place: 'Santa Fe, Veraguas',
-          desc: 'Unhurried mountain village surrounded by untouched cloud forest. Walk empty trails and cool river valleys.',
-          transit: '3h drive'
+          desc: 'Cool mountain village and waterfalls to split the drive back east.',
+          transit: '2.5–3h from Santa Catalina'
         },
         {
-          dates: 'Jan 26 – Feb 2',
-          nights: '7 nights · 1-Week Base',
-          isBase: true,
-          coords: [7.2450, -80.4660],
-          place: 'Cambutal (Azuero Peninsula)',
-          desc: 'Dead-end coastal paradise next to Cerro Hoya National Park. Read, tan, surf uncrowded breaks, kayak, and listen to howler monkeys and macaws from your porch.',
-          transit: '3.5–4h drive'
-        },
-        {
-          dates: 'Feb 2 – Feb 4',
-          nights: '2 nights',
-          coords: [8.6850, -79.9200],
-          place: 'Altos de Campana (or rural Pedasí)',
-          desc: 'Split the return drive so you arrive rested for your flight out of PTY on Feb 4.',
-          transit: '3.5–4h drive · 1.5h to PTY'
-        }
-      ]
-    },
-    planB: {
-      title: 'Plan B: Cloud Forest + Isla Boca Brava (1-Week Base) + Coiba',
-      subtitle: 'Best if you prioritize total island serenity for the full week, plus a shorter 4-night surf/Coiba taste at the end.',
-      chips: ['✈️ 1h Flight to David', '🚗 Car Optional', '🏝 7 Nights Island Calm', '⏱ All hops ≤ 3.5h'],
-      gmapsUrl: 'https://www.google.com/maps/dir/David,+Chiriqui,+Panama/Cerro+Punta,+Panama/Boca+Chica,+Chiriqui,+Panama/Playa+Estero,+Santa+Catalina,+Panama/Santa+Fe,+Veraguas,+Panama/Tocumen+International+Airport,+Panama',
-      legs: [
-        { type: 'flight', coords: [[9.0714, -79.3835], [8.3910, -82.4350]], label: 'Flight: Panama City → David (1h)' },
-        { type: 'road', coords: [[8.3910, -82.4350], [8.8530, -82.5730]], label: 'David → Cerro Punta (~1.5h)' },
-        { type: 'road', coords: [[8.8530, -82.5730], [8.2115, -82.2230]], label: 'Cerro Punta → Boca Chica / Boca Brava (~2h)' },
-        { type: 'road', coords: [[8.2115, -82.2230], [7.6305, -81.2580]], label: 'Boca Chica → Santa Catalina (~3.5h)' },
-        { type: 'boat', coords: [[7.6305, -81.2580], [7.4750, -81.7560]], label: 'Boat day trip: Santa Catalina ↔ Coiba (~1.25h)' },
-        { type: 'road', coords: [[7.6305, -81.2580], [8.5105, -81.0780]], label: 'Santa Catalina → Santa Fe (~2.5–3h)' },
-        { type: 'road', coords: [[8.5105, -81.0780], [9.0714, -79.3835]], label: 'Santa Fe → PTY (~3.5–4h)' }
-      ],
-      stops: [
-        {
-          dates: 'Jan 18 – Jan 22',
-          nights: '4 nights',
-          coords: [8.8530, -82.5730],
-          place: 'Cerro Punta / Guadalupe',
-          desc: 'Fly to David and head straight into La Amistad cloud forest. Cool air, quetzals, quiet mountain trails.',
-          transit: '1h flight + 1.5h drive'
-        },
-        {
-          dates: 'Jan 22 – Jan 29',
-          nights: '7 nights · 1-Week Base',
-          isBase: true,
-          coords: [8.2115, -82.2230],
-          place: 'Isla Boca Brava / Boca Chica',
-          desc: 'Your week of total stillness—no roads, hammocks, books, swimming, and kayaking out to uninhabited islands in the Gulf of Chiriquí.',
-          transit: '2h drive + 5-min boat'
-        },
-        {
-          dates: 'Jan 29 – Feb 2',
-          nights: '4 nights',
-          coords: [7.6305, -81.2580],
-          place: 'Santa Catalina (Playa Estero) + Coiba',
-          desc: 'Add surfing and 1–2 boat days to Coiba National Park for marine wildlife.',
-          transit: '3.5h drive/transfer'
-        },
-        {
-          dates: 'Feb 2 – Feb 4',
-          nights: '2 nights',
-          coords: [8.5105, -81.0780],
-          place: 'Santa Fe, Veraguas → PTY',
-          desc: 'Two calm mountain nights to split the return journey back to Tocumen Airport.',
-          transit: '2.5–3h from Santa Catalina · 3.5–4h to PTY'
+          dates: 'Feb 3 – Feb 4',
+          nights: '1 night',
+          coords: [9.0714, -79.3835],
+          place: 'Near PTY Airport (Return Car)',
+          desc: 'Drive 3.5–4h from Santa Fe on Feb 3, drop the rental car at PTY, and sleep near the airport for your 09:00 AM flight.',
+          transit: '3.5–4h from Santa Fe'
         }
       ]
     }
@@ -1447,16 +1548,18 @@
         .bindPopup('<strong>Start / End: Tocumen Airport (PTY)</strong>')
         .addTo(group);
 
-      // Coiba marker if boat leg present
-      if (plan.legs.some(l => l.type === 'boat')) {
-        L.circleMarker([7.4750, -81.7560], {
+      // Boat excursion markers (Coiba / Isla Iguana)
+      plan.legs.filter(l => l.type === 'boat').forEach(leg => {
+        const dest = leg.coords[leg.coords.length - 1];
+        const title = leg.label.includes('Iguana') ? 'Isla Iguana Wildlife Refuge' : 'Coiba National Park';
+        L.circleMarker(dest, {
           radius: 6,
           fillColor: '#2d6a4f',
           color: '#fff',
           weight: 2,
           fillOpacity: 0.95
-        }).bindPopup('<strong>Coiba National Park</strong><br/>Boat day trip from Santa Catalina').addTo(group);
-      }
+        }).bindPopup(`<strong>${title}</strong><br/>${leg.label}`).addTo(group);
+      });
 
       planStopMarkers = plan.stops.map((s, idx) => {
         const icon = L.divIcon({
@@ -1661,7 +1764,7 @@
 
   // Init
   renderCards('all');
-  renderPlan('planAPlus');
+  renderPlan('planA');
   initMap();
 </script>
 </body>
