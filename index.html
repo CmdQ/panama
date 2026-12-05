@@ -814,6 +814,214 @@
       color: #5a2a2a;
     }
 
+    /* Costs Section */
+    .costs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .cost-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .cost-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .cost-card h3 {
+      font-size: 1.12rem;
+      color: var(--forest);
+    }
+
+    .cost-status {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #e6f2ec;
+      color: #1b4332;
+      white-space: nowrap;
+    }
+
+    .cost-status.pending {
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+
+    .cost-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .cost-table td {
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed var(--border);
+      vertical-align: top;
+    }
+
+    .cost-table td:last-child {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      padding-left: 0.75rem;
+    }
+
+    .cost-table .sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .cost-table tr.group-row td {
+      padding-top: 0.8rem;
+      padding-bottom: 0.25rem;
+      padding-left: 0;
+      border-bottom: none;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ocean);
+    }
+
+    .cost-table tr.total-row td {
+      border-bottom: none;
+      border-top: 2px solid var(--forest);
+      padding-top: 0.65rem;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--forest);
+    }
+
+    .cost-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Booked Rooms & Proof Photos */
+    .rooms-heading {
+      font-size: 1.15rem;
+      color: var(--forest);
+      margin: 2rem 0 0.35rem;
+    }
+
+    .rooms-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .room-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .room-card.booked {
+      border-color: #9dc5b0;
+    }
+
+    .room-photo {
+      aspect-ratio: 16 / 10;
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .room-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .room-photo-placeholder {
+      text-align: center;
+      padding: 1rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border: 1.5px dashed #cfc7b8;
+      border-radius: 10px;
+      width: calc(100% - 1.4rem);
+      height: calc(100% - 1.4rem);
+      display: grid;
+      place-items: center;
+      line-height: 1.4;
+    }
+
+    .room-body {
+      padding: 0.95rem 1.05rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    .room-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .room-dates {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ocean);
+    }
+
+    .room-price {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--forest);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .room-card h4 {
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .room-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .room-links {
+      margin-top: auto;
+      padding-top: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
     footer {
       padding: 2rem 0 3rem;
       color: var(--muted);
@@ -860,6 +1068,7 @@
     <a href="#areas">Stops &amp; Highlights</a>
     <a href="#logistics">Car &amp; Practical Notes</a>
     <a href="#skip">Where to Skip</a>
+    <a href="#costs">Costs</a>
   </div>
 </nav>
 
@@ -949,7 +1158,7 @@
   <section id="itineraries">
     <h2>The 16-Night Circle Tour (Jan 19 – Feb 4 in Panama)</h2>
     <p class="section-lead">
-      Gamboa first for an easy 1-hour landing after the overnight flight, a short 2-night Santa Fe bridge, <strong>7 nights in Santa Catalina</strong>, <strong>3 mid-week nights in El Valle de Antón</strong> (arriving Sunday evening as weekenders leave), and car return + airport hotel on <strong>Feb 3</strong> for your <strong>09:00 AM</strong> flight.
+      <strong>All 5 Stops Booked:</strong> 2 lakeside nights in <strong>Arenosa (Lake Gatún)</strong>, 2 mountain nights in <strong>Santa Fe</strong>, <strong>7 nights in Santa Catalina (Rancho Estero)</strong>, <strong>4 nights in El Valle de Antón (Amazinn Places Border Valley)</strong>, and 1 final night in <strong>Panama City (Habitación con Sulay)</strong> before your <strong>09:00 AM</strong> flight on Feb 4.
     </p>
 
     <div class="plan-panel" id="plan-panel"></div>
@@ -959,23 +1168,24 @@
   <section id="logistics">
     <h2>Car &amp; Practical Notes</h2>
     <p class="section-lead">
-      Driving outside Panama City is straightforward on the paved Pan-American Highway. A single PTY → PTY rental keeps the whole circle effortless.
+      Driving outside Panama City is straightforward on the paved Pan-American Highway. Everything is booked—here are the key on-the-ground details to keep handy.
     </p>
     <div class="two-col">
       <div class="info-box">
-        <h3>🚗 Rental Car (Jan 19 – Feb 3)</h3>
+        <h3>🚗 Rental Car (16 Days · Jan 19 – Feb 4 · ✅ Booked)</h3>
         <ul>
-          <li><strong>Pick up &amp; drop off at PTY:</strong> Pick up on arrival Tue Jan 19 morning (~08:05 AM) and return Wed Feb 3 afternoon (15 rental days), then sleep 5–10 min from the terminal for WS 2267 (09:00 AM Thu Feb 4).</li>
-          <li><strong>What to rent:</strong> A compact SUV with decent ground clearance—all main routes on the loop are paved, with short rural/trailhead access roads in Santa Fe and El Valle.</li>
+          <li><strong>Pickup &amp; return at PTY:</strong> Pick up Tue Jan 19 after landing (08:05 AM). For Feb 3–4 (38 Calle 8va Oeste), either return at PTY on Feb 3 afternoon and Uber to/from town (tight street parking) or confirm early ~06:30 AM drop-off at PTY on Feb 4.</li>
+          <li><strong>Insurance:</strong> Third-party liability + SLI are included in your $597.18 USD booking—bring your Canadian credit card’s CDW/LDW collision-waiver certificate in case the desk asks.</li>
           <li><strong>Bridge timing:</strong> Crossing the Bridge of the Americas / Centenario Bridge near Panama City is smoothest outside weekday rush hours (07:00–09:00 &amp; 16:30–19:00).</li>
         </ul>
       </div>
       <div class="info-box">
-        <h3>📅 Booking &amp; Pacing Tips</h3>
+        <h3>📋 On-the-Ground Checklist</h3>
         <ul>
-          <li><strong>Santa Catalina (Playa Estero):</strong> Book early for late January—aim for the quiet Playa Estero end or a hillside bungalow so you have calm beachfront and an easy walk to cafés and restaurants.</li>
-          <li><strong>El Valle de Antón (Sun Jan 31 – Wed Feb 3):</strong> Arriving Sunday late afternoon avoids Panama City weekenders and gives you Mon–Wed completely mid-week.</li>
-          <li><strong>Coiba National Park:</strong> Reserve 1–2 boat days once you pick your Santa Catalina dates (snorkeling or diving with turtles, reef sharks, and rays).</li>
+          <li><strong>Day 1 (Jan 19):</strong> You land at 08:05 AM and Arenosa check-in is <strong>3:00 pm</strong>—plenty of time for a relaxed lunch and a grocery stop in <strong>La Chorrera</strong> (Super 99 / Rey / Riba Smith) for the self-catering kitchen.</li>
+          <li><strong>Cash for Santa Catalina &amp; Coiba:</strong> Santa Catalina has <strong>no ATM</strong> (nearest is Soná, ~1h away). Pull USD small bills before Veraguas—Coiba park entry ($20 USD/person) and many local spots are cash.</li>
+          <li><strong>Coiba &amp; El Valle (Sat Jan 30 – Wed Feb 3):</strong> Reserve 1–2 Coiba boat days ahead for late January. In El Valle, Mon–Wed are completely mid-week.</li>
+          <li><strong>Feb 4 early exit:</strong> Confirm ~06:00 AM checkout with Habitación con Sulay (listed checkout is 08:00–11:00) for your 09:00 AM WS 2267 flight.</li>
         </ul>
       </div>
     </div>
@@ -1007,6 +1217,229 @@
     </div>
   </section>
 
+  <!-- COSTS SECTION -->
+  <section id="costs">
+    <h2>Costs &amp; Price Breakdown</h2>
+    <p class="section-lead">
+      Running record of quotes and booked expenses so we can look back anytime.
+    </p>
+    <div class="costs-grid">
+      <div class="cost-card">
+        <div class="cost-card-header">
+          <h3>🚗 Rental Car (16 Days)</h3>
+          <span class="cost-status">✅ Booked</span>
+        </div>
+        <table class="cost-table">
+          <tbody>
+            <tr>
+              <td>
+                Rental days
+                <span class="sub">16 × $7.41 / day</span>
+              </td>
+              <td>$118.56</td>
+            </tr>
+            <tr class="group-row">
+              <td colspan="2">Add-ons</td>
+            </tr>
+            <tr>
+              <td>
+                Third party insurance
+                <span class="sub">16 × $20.00 / day</span>
+              </td>
+              <td>$320.00</td>
+            </tr>
+            <tr>
+              <td>
+                Supplemental Liability Insurance
+                <span class="sub">16 × $5.99 / day</span>
+              </td>
+              <td>$95.84</td>
+            </tr>
+            <tr>
+              <td>Unlimited kilometers</td>
+              <td>Included</td>
+            </tr>
+            <tr>
+              <td>
+                Taxes &amp; fees
+                <span class="sub">Included in total</span>
+              </td>
+              <td>$62.78</td>
+            </tr>
+            <tr class="total-row">
+              <td>Total (incl. tax)</td>
+              <td>$597.18</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="cost-note">
+          ~$37.32/day all-in (USD). Subtotal before taxes/fees: $534.40.
+        </div>
+      </div>
+
+      <div class="cost-card">
+        <div class="cost-card-header">
+          <h3>🧾 Trip Cost Tracker</h3>
+          <span class="cost-status">All Booked</span>
+        </div>
+        <table class="cost-table">
+          <tbody>
+            <tr>
+              <td>
+                Flights (WestJet · 2 pax)
+                <span class="sub">✅ Confirmed · CA$863.24 + CA$1,491.24</span>
+              </td>
+              <td>CA$2,354.48</td>
+            </tr>
+            <tr>
+              <td>
+                Rental car (16 days, incl. insurance &amp; tax)
+                <span class="sub">✅ Booked · Unlimited km · USD</span>
+              </td>
+              <td>$597.18 USD</td>
+            </tr>
+            <tr>
+              <td>
+                Arenosa · Lakeview 2 (Jan 19–21, 2n)
+                <span class="sub">✅ Booked · Airbnb · CA$156.54/night</span>
+              </td>
+              <td>CA$313.08</td>
+            </tr>
+            <tr>
+              <td>
+                Santa Fe · Wooden Cabin Santo Rosario (Jan 21–23, 2n)
+                <span class="sub">✅ Booked · Airbnb · CA$127.98/night</span>
+              </td>
+              <td>CA$255.96</td>
+            </tr>
+            <tr>
+              <td>
+                Santa Catalina · Rancho Estero (Jan 23–30, 7n)
+                <span class="sub">✅ Booked · Booking.com · CA$109.14/night</span>
+              </td>
+              <td>CA$764.00</td>
+            </tr>
+            <tr>
+              <td>
+                El Valle · Amazinn Places Border Valley (Jan 30–Feb 3, 4n)
+                <span class="sub">✅ Booked · Booking.com · CA$210.00/night</span>
+              </td>
+              <td>CA$840.00</td>
+            </tr>
+            <tr>
+              <td>
+                Panama City · Habitación con Sulay (Feb 3–4, 1n)
+                <span class="sub">✅ Booked · Booking.com · 38 Calle 8va Oeste</span>
+              </td>
+              <td>CA$49.00</td>
+            </tr>
+            <tr class="total-row">
+              <td>
+                Total (flights + lodging + car)
+                <span class="sub" style="font-weight:400">~CA$5,425 combined (~CA$2,712/person at ~1.42 CAD/USD) · Lodging = CA$2,222.04 (~CA$139/night)</span>
+              </td>
+              <td>$597.18 USD<br/>+ CA$4,576.52</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="cost-note">
+          Drop in screenshots or totals for flights and each stay and we’ll keep this table updated.
+        </div>
+      </div>
+    </div>
+
+    <h3 class="rooms-heading">🛏️ Booked Rooms &amp; Reference Photos</h3>
+    <p class="rooms-sub">
+      One example photo per booked room so we have visual proof of the exact room on check-in.
+    </p>
+    <div class="rooms-grid">
+      <article class="room-card booked">
+        <div class="room-photo">
+          <img src="./rooms/arenosa-lakeview-2.jpg" alt="Lakeview 2 room, Arenosa" loading="lazy" />
+        </div>
+        <div class="room-body">
+          <div class="room-top">
+            <span class="room-dates">Jan 19 – Jan 21 · 2 nights</span>
+            <span class="room-price">CA$313.08</span>
+          </div>
+          <h4>Arenosa · Lakeview 2</h4>
+          <div class="room-meta">✅ Booked · Check-in 3:00 pm / Checkout 11:00 am · Lakefront room, 2 double beds, private deck &amp; floating dock</div>
+          <div class="room-links">
+            <a href="https://www.airbnb.ca/rooms/858758743331142281" target="_blank" rel="noopener">Airbnb Listing ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="room-card booked">
+        <div class="room-photo">
+          <img src="./rooms/santa-fe-santo-rosario.jpg" alt="Wooden Cabin Santo Rosario, Santa Fe" loading="lazy" />
+        </div>
+        <div class="room-body">
+          <div class="room-top">
+            <span class="room-dates">Jan 21 – Jan 23 · 2 nights</span>
+            <span class="room-price">CA$255.96</span>
+          </div>
+          <h4>Santa Fe · Wooden Cabin Santo Rosario</h4>
+          <div class="room-meta">✅ Booked · Check-in 12:00 pm / Checkout 1:00 pm · Wooden cabin on a finca, queen bed + sofa bed, kitchen, hammock &amp; patio</div>
+          <div class="room-links">
+            <a href="https://www.airbnb.ca/rooms/1431139497856108433" target="_blank" rel="noopener">Airbnb Listing ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="room-card booked">
+        <div class="room-photo">
+          <img src="./rooms/santa-catalina-rancho-estero.jpg" alt="Rancho Estero room, Santa Catalina" loading="lazy" />
+        </div>
+        <div class="room-body">
+          <div class="room-top">
+            <span class="room-dates">Jan 23 – Jan 30 · 7 nights</span>
+            <span class="room-price">CA$764.00</span>
+          </div>
+          <h4>Santa Catalina · Rancho Estero</h4>
+          <div class="room-meta">✅ Booked · Check-in 15:00–21:00 / Checkout 11:00–11:30 · Road to Playa Estero, Santa Catalina</div>
+          <div class="room-links">
+            <a href="https://www.booking.com/hotel/pa/rancho-estero.en-gb.html" target="_blank" rel="noopener">Booking.com Listing ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="room-card booked">
+        <div class="room-photo">
+          <img src="./rooms/el-valle-amazinn-border-valley.jpg" alt="Amazinn Places Border Villages Valley, El Valle de Antón" loading="lazy" />
+        </div>
+        <div class="room-body">
+          <div class="room-top">
+            <span class="room-dates">Jan 30 – Feb 3 · 4 nights</span>
+            <span class="room-price">CA$840.00</span>
+          </div>
+          <h4>El Valle · Amazinn Places Border Valley</h4>
+          <div class="room-meta">✅ Booked · Check-in 15:00–00:00 / Checkout until 12:00 · Border Valley, Valle de Antón</div>
+          <div class="room-links">
+            <a href="https://www.booking.com/hotel/pa/amazinn-places-border-villages-valley.en-gb.html" target="_blank" rel="noopener">Booking.com Listing ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="room-card booked">
+        <div class="room-photo">
+          <img src="./rooms/panama-city-habitacion-con-sulay.jpg" alt="Habitación con Sulay, Panama City" loading="lazy" />
+        </div>
+        <div class="room-body">
+          <div class="room-top">
+            <span class="room-dates">Feb 3 – Feb 4 · 1 night</span>
+            <span class="room-price">CA$49.00</span>
+          </div>
+          <h4>Panama City · Habitación con Sulay</h4>
+          <div class="room-meta">✅ Booked · Check-in 13:00–21:00 / Checkout 08:00–11:00 (confirm ~06:00 early checkout for 09:00 PTY flight) · 38 Calle 8va Oeste, Panama City</div>
+          <div class="room-links">
+            <a href="https://www.booking.com/hotel/pa/habitacion-con-sulay.en-gb.html" target="_blank" rel="noopener">Booking.com Listing ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -1019,61 +1452,62 @@
 <script>
   const PLACES = [
     {
-      id: 'gamboa',
-      name: 'Gamboa (Soberanía Rainforest)',
-      region: 'Stop 1 · Canal Rainforest',
-      coords: [9.1150, -79.6980],
+      id: 'arenosa',
+      name: 'Arenosa · Lake Gatún (Lakeview 2)',
+      region: 'Stop 1 · Booked Jan 19–21',
+      coords: [9.0419, -79.9494],
       isBase: false,
-      noCar: true,
+      noCar: false,
       categories: ['forest'],
       img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lake_in_Gamboa,_Panama_01.jpg?width=900',
-      imgAlt: 'Lush green lake and rainforest in Gamboa, Panama',
-      summary: 'An effortless 1-hour landing pad from PTY after the overnight flight—wake up straight in the rainforest without entering Panama City. Great for wildlife, Gatún Lake kayaking, and visiting the ethical APPC Sloth Sanctuary.',
-      wildlife: 'Three-toed sloths, capuchins, anteaters, toucans, caimans, 400+ bird species on Pipeline Rd',
-      sportif: 'Gatún Lake kayaking, Pipeline Road walking/birding, rainforest trails',
-      car: '46 km (~58m) from PTY airport',
+      imgAlt: 'Lush rainforest shoreline on Lake Gatún, Panama',
+      summary: 'Booked! Family-run lakeside lodge right on Lake Gatún in a quiet fishing village on the west side of the Canal. Private wooden deck and floating dock with kayaks, paddleboards, canoe, and swimming—plus you clear the Canal bridge on Day 1.',
+      wildlife: 'Lake birds, monkeys, iguanas, peaceful waterfront sunsets',
+      sportif: 'Kayaking, stand-up paddleboarding, canoeing, swimming, fishing right off the dock',
+      car: '99 km (~1h 39m) from PTY · 280 km (~4h 59m) to Santa Fe',
       links: [
-        { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Gamboa+Panama' },
-        { label: 'Soberanía NP', url: 'https://en.wikipedia.org/wiki/Soberan%C3%ADa_National_Park' }
+        { label: 'Airbnb: Lakeview 2', url: 'https://www.airbnb.ca/rooms/858758743331142281' },
+        { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Arenosa+La+Chorrera+Panama' }
       ]
     },
     {
       id: 'santa-fe',
-      name: 'Santa Fe (Veraguas)',
-      region: 'Stop 2 · Central Highlands',
+      name: 'Santa Fe · Wooden Cabin Santo Rosario',
+      region: 'Stop 2 · Booked Jan 21–23',
       coords: [8.5105, -81.0780],
       isBase: false,
       noCar: true,
       categories: ['forest'],
       img: 'https://commons.wikimedia.org/wiki/Special:FilePath/DirkvdM_panama_panorama-santa_fe-1.jpg?width=900',
       imgAlt: 'Green mountain ridges around Santa Fe, Veraguas, Panama',
-      summary: 'A genuinely local, unhurried mountain village tucked against Santa Fe National Park. Simple fondas and quiet evenings—ideal for a 2-night scenic bridge of waterfalls and uncrowded cloud-forest trails.',
+      summary: 'Booked! Wooden cabin on a quiet mountain finca surrounded by gardens and birdlife (4.92★ Superhost), with hammock, patio views, and a stocked kitchen. Great base for cloud-forest hikes, waterfalls, and village calm.',
       wildlife: 'Toucans, hummingbirds, sloths, orchids, frogs along forested river valleys',
       sportif: 'Ridge hikes (Cerro Tute), waterfall treks (Alto de Piedra, Bermejo), river tubing',
-      car: '299 km (~5h 12m) from Gamboa · 167 km (~3h 10m) to Santa Catalina',
+      car: '280 km (~4h 59m) from Arenosa · 167 km (~3h 10m) to Santa Catalina',
       links: [
+        { label: 'Airbnb: Santo Rosario', url: 'https://www.airbnb.ca/rooms/1431139497856108433' },
         { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Santa+Fe+Veraguas+Panama' },
         { label: 'Santa Fe NP', url: 'https://en.wikipedia.org/wiki/Santa_Fe_National_Park' }
       ]
     },
     {
       id: 'santa-catalina',
-      name: 'Santa Catalina (Playa Estero)',
-      region: 'Stop 3 · 1-Week Base',
+      name: 'Santa Catalina · Rancho Estero',
+      region: 'Stop 3 · Booked Jan 23–30',
       coords: [7.6305, -81.2580],
       isBase: true,
       noCar: true,
       categories: ['base', 'surf'],
       img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Playa_Sta_Catalina_02.JPG?width=900',
       imgAlt: 'Playa Santa Catalina coastline in Veraguas, Panama',
-      summary: 'Your 7-night anchor: a warm, low-key surf village with good cafés, small restaurants, friendly locals, and zero mass-tourism hustle. Stay on the quiet Playa Estero side for long sandy walks and gentle waves, plus La Punta reef break nearby.',
+      summary: 'Booked! Your 7-night anchor right on the Road to Playa Estero—warm, low-key surf village with good cafés, small restaurants, friendly locals, and zero mass-tourism hustle. Gentle waves at Playa Estero + La Punta reef break nearby.',
       wildlife: 'Reef sharks, sea turtles, manta rays, scarlet macaws on Coiba',
       sportif: 'Surfing (Playa Estero & La Punta), Coiba snorkeling/diving, paddleboarding, kayaking',
       car: '167 km (~3h 10m) from Santa Fe · walkable once there',
       links: [
-        { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Playa+Estero+Santa+Catalina+Panama' },
-        { label: 'Coiba UNESCO', url: 'https://whc.unesco.org/en/list/1138/' },
-        { label: 'Wikivoyage', url: 'https://en.wikivoyage.org/wiki/Santa_Catalina_(Panama)' }
+        { label: 'Booking: Rancho Estero', url: 'https://www.booking.com/hotel/pa/rancho-estero.en-gb.html' },
+        { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=Rancho+Estero+Santa+Catalina+Panama' },
+        { label: 'Coiba UNESCO', url: 'https://whc.unesco.org/en/list/1138/' }
       ]
     },
     {
@@ -1097,19 +1531,20 @@
     },
     {
       id: 'el-valle',
-      name: 'El Valle de Antón',
-      region: 'Stop 4 · Coclé Volcanic Crater',
+      name: 'El Valle · Amazinn Places Border Valley',
+      region: 'Stop 4 · Booked Jan 30–Feb 3',
       coords: [8.6010, -80.1300],
       isBase: false,
       noCar: true,
       categories: ['forest'],
       img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Scenery_in_El_Valle_de_Anton_(02).jpg?width=900',
       imgAlt: 'Lush green volcanic crater hills of El Valle de Antón, Panama',
-      summary: 'A cool, leafy mountain town inside an extinct volcanic crater with great cafés, restaurants, and boutique lodges. Arriving Sunday evening gives you Mon–Wed completely mid-week, with zero weekend crowds.',
+      summary: 'Booked! 4 nights in Border Valley inside the cool, leafy volcanic crater of El Valle de Antón—great cafés, restaurants, crater rim hikes, and hot springs, with Mon–Wed completely mid-week.',
       wildlife: 'Golden frogs (conservation center), sloths, toucans, hummingbirds, cloud-forest orchids',
       sportif: 'Cerro Gaital & La India Dormida ridge hikes, mountain biking, waterfall treks, hot springs',
       car: '261 km (~4h 43m) from Santa Catalina · 140 km (~2h 41m) to PTY',
       links: [
+        { label: 'Booking: Amazinn Border Valley', url: 'https://www.booking.com/hotel/pa/amazinn-places-border-villages-valley.en-gb.html' },
         { label: 'Google Maps', url: 'https://www.google.com/maps/search/?api=1&query=El+Valle+de+Anton+Panama' },
         { label: 'El Valle Overview', url: 'https://en.wikipedia.org/wiki/El_Valle_de_Ant%C3%B3n' }
       ]
@@ -1129,13 +1564,13 @@
 
   const PLANS = {
     planA: {
-      title: 'Plan A: Gamboa → Santa Fe → Santa Catalina (1 wk) → El Valle → PTY',
-      subtitle: 'No domestic flights, one clean PTY → PTY rental car loop, 3 nights to decompress in the rainforest first, a 2-night mountain bridge, 7 nights surfing + Coiba, and 3 mid-week nights in El Valle.',
-      chips: ['🚗 Rental Car (PTY → PTY)', '✈️ No Domestic Flights', '🏄‍♂️ 7 Nights Santa Catalina', '📅 El Valle Mid-Week (Sun–Wed)', '🛣 Total ~913 km'],
-      gmapsUrl: 'https://www.google.com/maps/dir/Tocumen+International+Airport,+Panama/Gamboa,+Panama/Santa+Fe,+Veraguas,+Panama/Playa+Estero,+Santa+Catalina,+Panama/El+Valle+de+Anton,+Panama/Tocumen+International+Airport,+Panama',
+      title: 'Plan A: Arenosa (Lake Gatún) → Santa Fe → Santa Catalina → El Valle → PTY',
+      subtitle: 'No domestic flights, one clean PTY → PTY rental car loop. All 5 stops (16 nights) are booked: Arenosa (2n), Santa Fe (2n), Rancho Estero (7n), Amazinn Places Border Valley in El Valle (4n), and Habitación con Sulay in Panama City (1n).',
+      chips: ['✅ All 5 Stops Booked', '🚗 Rental Car (PTY → PTY)', '🏄‍♂️ 7 Nights Rancho Estero', '🌿 4 Nights El Valle', '🛣 Total ~947 km'],
+      gmapsUrl: 'https://www.google.com/maps/dir/Tocumen+International+Airport,+Panama/Arenosa,+La+Chorrera,+Panama/Santa+Fe,+Veraguas,+Panama/Playa+Estero,+Santa+Catalina,+Panama/El+Valle+de+Anton,+Panama/Tocumen+International+Airport,+Panama',
       legs: [
-        { type: 'road', coords: [[9.0714, -79.3835], [9.1150, -79.6980]], label: 'PTY → Gamboa (46 km · ~58m)' },
-        { type: 'road', coords: [[9.1150, -79.6980], [8.5105, -81.0780]], label: 'Gamboa → Santa Fe (299 km · ~5h 12m)' },
+        { type: 'road', coords: [[9.0714, -79.3835], [9.0419, -79.9494]], label: 'PTY → Arenosa (99 km · ~1h 39m)' },
+        { type: 'road', coords: [[9.0419, -79.9494], [8.5105, -81.0780]], label: 'Arenosa → Santa Fe (280 km · ~4h 59m)' },
         { type: 'road', coords: [[8.5105, -81.0780], [7.6305, -81.2580]], label: 'Santa Fe → Santa Catalina (167 km · ~3h 10m)' },
         { type: 'boat', coords: [[7.6305, -81.2580], [7.4750, -81.7560]], label: 'Boat day trip: Santa Catalina ↔ Coiba (~1h 15m)' },
         { type: 'road', coords: [[7.6305, -81.2580], [8.6010, -80.1300]], label: 'Santa Catalina → El Valle de Antón (261 km · ~4h 43m)' },
@@ -1143,44 +1578,44 @@
       ],
       stops: [
         {
-          dates: 'Tue Jan 19 – Fri Jan 22',
-          nights: '3 nights',
-          coords: [9.1150, -79.6980],
-          place: 'Gamboa (Soberanía Rainforest)',
-          desc: 'Land at PTY at 08:05 AM, pick up your car, and head straight into the rainforest—skip Panama City. Easy recovery from the red-eye, Gatún Lake kayaking, Pipeline Road wildlife walk, and the APPC Sloth Sanctuary.',
-          transit: '46 km · ~58m from PTY'
+          dates: 'Tue Jan 19 – Thu Jan 21',
+          nights: '2 nights · ✅ Booked',
+          coords: [9.0419, -79.9494],
+          place: 'Arenosa · Lake Gatún (Lakeview 2)',
+          desc: 'Land at PTY at 08:05 AM, pick up your car, cross the Canal, and grab groceries in La Chorrera before 3:00 pm check-in (checkout 11:00 am Thu). Unwind right on Lake Gatún with a private deck, floating dock, kayaks, and paddleboards.',
+          transit: '99 km · ~1h 39m from PTY'
         },
         {
-          dates: 'Fri Jan 22 – Sun Jan 24',
-          nights: '2 nights',
+          dates: 'Thu Jan 21 – Sat Jan 23',
+          nights: '2 nights · ✅ Booked',
           coords: [8.5105, -81.0780],
-          place: 'Santa Fe, Veraguas',
-          desc: 'Short, scenic mountain bridge between the canal rainforest and the Pacific coast. Hike cloud-forest ridges, swim under waterfalls, and enjoy authentic village calm.',
-          transit: '299 km · ~5h 12m from Gamboa'
+          place: 'Santa Fe · Wooden Cabin Santo Rosario',
+          desc: 'Wooden cabin on a quiet mountain finca with hammock, patio, and kitchen. Check-in 12:00 pm Thu, relaxed 1:00 pm checkout Sat. Hike cloud-forest ridges, swim under waterfalls, enjoy village calm.',
+          transit: '280 km · ~4h 59m from Arenosa'
         },
         {
-          dates: 'Sun Jan 24 – Sun Jan 31',
-          nights: '7 nights · 1-Week Base',
+          dates: 'Sat Jan 23 – Sat Jan 30',
+          nights: '7 nights · ✅ Booked',
           isBase: true,
           coords: [7.6305, -81.2580],
-          place: 'Santa Catalina (Playa Estero) + Coiba',
-          desc: 'Your full week to settle in, tan, read, surf Playa Estero / La Punta, enjoy laid-back local cafés and dinners, and take 1–2 boat days to Coiba National Park for reefs, turtles, and sharks.',
+          place: 'Santa Catalina · Rancho Estero (+ Coiba)',
+          desc: 'Road to Playa Estero. Check-in 15:00–21:00 Sat, checkout 11:00–11:30 Sat. A full week to settle in, tan, read, surf Playa Estero / La Punta, enjoy laid-back local cafés, and take 1–2 boat days to Coiba National Park.',
           transit: '167 km · ~3h 10m from Santa Fe'
         },
         {
-          dates: 'Sun Jan 31 – Wed Feb 3',
-          nights: '3 nights (Mid-week!)',
+          dates: 'Sat Jan 30 – Wed Feb 3',
+          nights: '4 nights · ✅ Booked',
           coords: [8.6010, -80.1300],
-          place: 'El Valle de Antón',
-          desc: 'Arrive Sunday late afternoon as Panama City weekenders head home, giving you Mon–Wed completely mid-week. Cool crater rim hikes (Cerro Gaital, India Dormida), hot springs, good restaurants and coffee.',
+          place: 'El Valle · Amazinn Places Border Valley',
+          desc: 'Border Valley, Valle de Antón. Check-in 15:00–00:00 Sat, checkout until 12:00 Wed. Cool crater rim hikes (Cerro Gaital, India Dormida), hot springs, good restaurants and coffee—with Mon–Wed completely mid-week.',
           transit: '261 km · ~4h 43m from Santa Catalina'
         },
         {
           dates: 'Wed Feb 3 – Thu Feb 4',
-          nights: '1 night',
-          coords: [9.0714, -79.3835],
-          place: 'Near PTY Airport (Return Car)',
-          desc: 'Unrushed afternoon drive from El Valle, return the rental car at PTY, and sleep 5–10 minutes from the terminal for your 09:00 AM WS 2267 flight.',
+          nights: '1 night · ✅ Booked',
+          coords: [8.9522, -79.5364],
+          place: 'Panama City · Habitación con Sulay (38 Calle 8va Oeste)',
+          desc: 'Drive in from El Valle on Feb 3, return the rental car (or keep until PTY morning), and check in 13:00–21:00. Note: listed checkout is 08:00–11:00—confirm ~06:00 AM early checkout with the host for your 09:00 AM WS 2267 flight (~25–35 min to PTY).',
           transit: '140 km · ~2h 41m from El Valle'
         }
       ]
